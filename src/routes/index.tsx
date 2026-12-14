@@ -149,7 +149,7 @@ function Index() {
             <div className="grid gap-10 p-8 md:grid-cols-[1.3fr_1fr] md:p-14">
               <div>
                 <img src={bon.url} alt="BON Loyalty" className="mb-6 h-9 w-auto" />
-                <Tags color="text-case-a" items={["SaaS", "App store optimization", "Six months"]} />
+                <Tags color="text-case-a" items={["SaaS", "Growth marketing", "2026"]} />
                 <h3 className="mt-5 text-3xl font-bold leading-tight tracking-tight md:text-4xl">
                   Moving BON Loyalty from fifth to second in its category
                 </h3>
