@@ -2,10 +2,9 @@ export type PlatformIcon = { name: string; viewBox: string; paths: string[] };
 
 export const platformCategories = [
   { name: "Paid advertising & SEO", tools: ["Meta Ads", "Google Ads", "Semrush"] },
-  { name: "Email marketing & automation", tools: ["Loops", "Customer.io"] },
+  { name: "Marketing automation", tools: ["Loops", "Customer.io", "Claude"] },
   { name: "Analytics & dashboards", tools: ["Google Analytics 4", "Google Tag Manager", "Mixpanel", "Looker Studio", "Power BI"] },
-  { name: "AI tools", tools: ["Claude", "Lovable"] },
-  { name: "Design & creative", tools: ["Canva", "Figma"] },
+  { name: "Design & creative", tools: ["Canva", "Figma", "Lovable"] },
 ];
 
 export const platforms: PlatformIcon[] = [
