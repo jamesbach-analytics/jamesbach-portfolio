@@ -1,5 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Download, Mail, Linkedin } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Download, Mail, Linkedin, Pause, Play } from "lucide-react";
+import ofx from "@/assets/clients/ofx.png.asset.json";
+import flightCentre from "@/assets/clients/flight-centre.webp.asset.json";
+import lornaJane from "@/assets/clients/lorna-jane.svg.asset.json";
+import sunhouse from "@/assets/clients/sunhouse-wordmark.png.asset.json";
+import gamuda from "@/assets/clients/gamuda-land.png.asset.json";
+import bon from "@/assets/clients/bon-loyalty.svg.asset.json";
+import moosedesk from "@/assets/clients/moosedesk.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,6 +37,55 @@ const capabilities = [
   { t: "Measurement", d: "GA4 implementation, tracking schemas and custom dimensions tied to business KPIs, Tag Manager, reporting rebuilt in Looker Studio and Power BI." },
   { t: "Activation and revenue", d: "Onboarding and trial-to-paid, retention, and moving the revenue mix toward higher-value plans." },
 ];
+
+const clients: { name: string; src?: string; h: string }[] = [
+  { name: "OFX", src: ofx.url, h: "h-10" },
+  { name: "Flight Centre", src: flightCentre.url, h: "h-20" },
+  { name: "Lorna Jane", src: lornaJane.url, h: "h-7" },
+  { name: "Sunhouse", src: sunhouse.url, h: "h-7" },
+  { name: "Gamuda Land", src: gamuda.url, h: "h-6" },
+  { name: "BON Loyalty", src: bon.url, h: "h-8" },
+  { name: "MooseDesk", src: moosedesk.url, h: "h-7" },
+  { name: "MooseWhatsApp", h: "" },
+];
+
+function ClientMarquee() {
+  const [paused, setPaused] = useState(false);
+  const row = (hidden: boolean) => (
+    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-16 pr-16">
+      {clients.map((c) => (
+        <li key={c.name} className="flex h-14 shrink-0 items-center">
+          {c.src ? (
+            <img src={c.src} alt={hidden ? "" : c.name} loading="lazy"
+              className={`${c.h} w-auto max-w-[180px] object-contain opacity-60 brightness-0`} />
+          ) : (
+            <span className="text-xl font-bold tracking-tight opacity-60">{c.name}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <section aria-labelledby="clients-heading" className="mx-auto max-w-6xl px-6 pt-20">
+      <div className="flex items-center justify-between gap-4">
+        <h2 id="clients-heading" className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          Brands I have worked with
+        </h2>
+        <button type="button" onClick={() => setPaused((p) => !p)}
+          aria-label={paused ? "Play logo scroll" : "Pause logo scroll"}
+          className="inline-flex h-8 w-8 items-center justify-center rounded-full border text-muted-foreground hover:text-foreground">
+          {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+        </button>
+      </div>
+      <div className="mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div className="flex w-max animate-marquee" style={{ animationPlayState: paused ? "paused" : "running" }}>
+          {row(false)}
+          {row(true)}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 const platforms = ["Meta Ads", "Google Ads", "Google Analytics 4", "Google Tag Manager", "Looker Studio", "Power BI"];
 
@@ -97,6 +154,8 @@ function Index() {
             ))}
           </div>
         </section>
+
+        <ClientMarquee />
 
         {/* Work */}
         <section id="work" className="mx-auto max-w-6xl scroll-mt-8 px-6 py-24">
