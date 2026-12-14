@@ -106,8 +106,17 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <a href="#top" className="text-base font-bold tracking-tight">James Bach</a>
-        <nav className="hidden gap-8 text-sm text-muted-foreground sm:flex">
+        <a href="#top" aria-label="James Bach — back to top" className="flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+          <span aria-hidden="true" className="relative flex h-12 w-12 -rotate-6 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+            <span className="text-xl font-extrabold tracking-[-0.08em]">JB</span>
+            <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-background bg-cap-growth" />
+          </span>
+          <span className="flex flex-col">
+            <span className="text-2xl font-extrabold leading-none tracking-[-0.055em]">James <span className="font-serif text-[1.2em] font-normal italic text-primary">Bach</span><span aria-hidden="true" className="text-cap-growth">.</span></span>
+            <span className="mt-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Marketing × Measurement</span>
+          </span>
+        </a>
+        <nav className="hidden gap-6 text-sm text-muted-foreground md:flex">
           <a href="#work" className="hover:text-foreground">Work</a>
           <a href="#capabilities" className="hover:text-foreground">What I do</a>
           <a href="#credentials" className="hover:text-foreground">Credentials</a>
