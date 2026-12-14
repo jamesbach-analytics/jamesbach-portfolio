@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Download, Mail, Linkedin, Pause, Play } from "lucide-react";
+import { Download, Mail, Linkedin, Pause, Play, Megaphone, Target, MousePointer2, ChartNoAxesCombined, ScanLine, Search, Sprout, Heart, Repeat2 } from "lucide-react";
 import ofx from "@/assets/clients/ofx.png.asset.json";
 import flightCentre from "@/assets/clients/flight-centre.webp.asset.json";
 import lornaJane from "@/assets/clients/lorna-jane.svg.asset.json";
@@ -29,9 +29,9 @@ const EMAIL = "jamesbach.tg@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/jamesbachtg/";
 
 const capabilities = [
-  { t: "Campaign planning and management", d: "Paid social, paid search, display and app-store search. Campaign structure, audience targeting, budget allocation, creative testing and day-to-day optimization." },
-  { t: "Measurement and reporting", d: "Connecting marketing activity to business goals through analytics, conversion tracking and reporting. GA4 and Tag Manager implementation, with dashboards in Looker Studio and Power BI." },
-  { t: "Conversion and retention", d: "Helping customers move from initial interest to ongoing value. Onboarding, conversion improvements, lifecycle campaigns and upsell initiatives." },
+  { t: "Campaign planning and management", d: "Audience targeting, media budgets and creative testing across paid social, search and display.", icon: Megaphone, detail: Target, accent: MousePointer2, theme: "bg-cap-campaign-soft text-cap-campaign", label: "Plan · Test · Optimize" },
+  { t: "Measurement and reporting", d: "Analytics, conversion tracking and dashboards that connect marketing activity to business goals.", icon: ChartNoAxesCombined, detail: ScanLine, accent: Search, theme: "bg-cap-insight-soft text-cap-insight", label: "Track · Understand · Decide" },
+  { t: "Conversion and retention", d: "Onboarding, lifecycle and upsell campaigns that turn initial interest into ongoing customer value.", icon: Sprout, detail: Heart, accent: Repeat2, theme: "bg-cap-growth-soft text-cap-growth", label: "Convert · Retain · Grow" },
 ];
 
 const clients: { name: string; src?: string; h: string }[] = [
@@ -175,14 +175,26 @@ function Index() {
           <div className="mx-auto max-w-6xl scroll-mt-8 px-6 py-24">
             <Eyebrow>What I do</Eyebrow>
             <h2 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">
-              Performance marketing, measurement and customer growth
+              Campaigns, insights and <span className="font-serif italic text-primary">customer growth</span>
             </h2>
             <div className="mt-14 grid gap-6 md:grid-cols-3">
               {capabilities.map((c, i) => (
-                <div key={c.t} className="rounded-3xl border p-8">
-                  <p className="font-serif text-4xl italic text-primary">0{i + 1}</p>
-                  <h3 className="mt-6 text-xl font-bold">{c.t}</h3>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{c.d}</p>
+                <div key={c.t} className="overflow-hidden rounded-3xl border bg-background">
+                  <div className={`relative flex h-52 items-center justify-center overflow-hidden ${c.theme}`} aria-hidden="true">
+                    <span className="absolute left-6 top-5 text-xs font-semibold tracking-widest">0{i + 1}</span>
+                    <div className="absolute h-40 w-40 rounded-full border border-current opacity-15" />
+                    <div className="absolute h-28 w-28 rounded-full border border-current opacity-15" />
+                    <div className="relative -rotate-6 rounded-3xl border border-current/10 bg-background p-5 shadow-sm">
+                      <c.icon size={60} strokeWidth={1.5} />
+                    </div>
+                    <div className="absolute right-8 top-8 rotate-12 rounded-2xl bg-background p-3 shadow-sm"><c.detail size={28} strokeWidth={1.5} /></div>
+                    <div className="absolute bottom-7 left-9 -rotate-12 rounded-2xl bg-background p-3 shadow-sm"><c.accent size={25} strokeWidth={1.5} /></div>
+                  </div>
+                  <div className="p-7">
+                    <p className={`inline-flex rounded-full px-3 py-1 text-[11px] font-semibold ${c.theme}`}>{c.label}</p>
+                    <h3 className="mt-5 text-xl font-bold">{c.t}</h3>
+                    <p className="mt-3 leading-relaxed text-muted-foreground">{c.d}</p>
+                  </div>
                 </div>
               ))}
             </div>
