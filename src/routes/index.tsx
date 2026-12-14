@@ -29,9 +29,9 @@ const EMAIL = "jamesbach.tg@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/jamesbachtg/";
 
 const capabilities = [
-  { t: "Acquisition", d: "Paid social, paid search, display and app-store search. Campaign structure, audience and exclusion lists, budget pacing, creative testing, day-to-day bidding." },
-  { t: "Measurement", d: "GA4 implementation, tracking schemas and custom dimensions tied to business KPIs, Tag Manager, reporting rebuilt in Looker Studio and Power BI." },
-  { t: "Activation and revenue", d: "Onboarding and trial-to-paid, retention, and moving the revenue mix toward higher-value plans." },
+  { t: "Campaign planning and management", d: "Paid social, paid search, display and app-store search. Campaign structure, audience targeting, budget allocation, creative testing and day-to-day optimization." },
+  { t: "Measurement and reporting", d: "Connecting marketing activity to business goals through analytics, conversion tracking and reporting. GA4 and Tag Manager implementation, with dashboards in Looker Studio and Power BI." },
+  { t: "Conversion and retention", d: "Helping customers move from initial interest to ongoing value. Onboarding, conversion improvements, lifecycle campaigns and upsell initiatives." },
 ];
 
 const clients: { name: string; src?: string; h: string }[] = [
@@ -175,7 +175,7 @@ function Index() {
           <div className="mx-auto max-w-6xl scroll-mt-8 px-6 py-24">
             <Eyebrow>What I do</Eyebrow>
             <h2 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">
-              Finding customers, measuring what works, and growing revenue from them
+              Performance marketing, measurement and customer growth
             </h2>
             <div className="mt-14 grid gap-6 md:grid-cols-3">
               {capabilities.map((c, i) => (
