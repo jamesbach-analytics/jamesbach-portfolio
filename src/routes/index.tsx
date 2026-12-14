@@ -8,6 +8,7 @@ import sunhouse from "@/assets/clients/sunhouse-wordmark.png.asset.json";
 import gamuda from "@/assets/clients/gamuda-land.png.asset.json";
 import bon from "@/assets/clients/bon-loyalty.svg.asset.json";
 import moosedesk from "@/assets/clients/moosedesk.png.asset.json";
+import moosewa from "@/assets/clients/moosewhatsapp.svg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -46,7 +47,7 @@ const clients: { name: string; src?: string; h: string }[] = [
   { name: "Gamuda Land", src: gamuda.url, h: "h-6" },
   { name: "BON Loyalty", src: bon.url, h: "h-8" },
   { name: "MooseDesk", src: moosedesk.url, h: "h-7" },
-  { name: "MooseWhatsApp", h: "" },
+  { name: "MooseWhatsApp", src: moosewa.url, h: "h-6" },
 ];
 
 function ClientMarquee() {
