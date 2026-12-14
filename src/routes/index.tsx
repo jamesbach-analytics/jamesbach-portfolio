@@ -27,12 +27,6 @@ export const Route = createFileRoute("/")({
 const EMAIL = "jamesbach.tg@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/jamesbachtg/";
 
-const results = [
-  { n: "4", label: "SaaS products", note: "Acquisition, activation and retention" },
-  { n: "3", label: "Markets worked in", note: "Canada, Australia, Vietnam" },
-  { n: "9", label: "Years in digital marketing", note: "2017 – present" },
-];
-
 const capabilities = [
   { t: "Acquisition", d: "Paid social, paid search, display and app-store search. Campaign structure, audience and exclusion lists, budget pacing, creative testing, day-to-day bidding." },
   { t: "Measurement", d: "GA4 implementation, tracking schemas and custom dimensions tied to business KPIs, Tag Manager, reporting rebuilt in Looker Studio and Power BI." },
@@ -141,19 +135,6 @@ function Index() {
               <Download className="h-4 w-4" /> Download CV
             </a>
             <a href="#contact" className={`${pill} border border-foreground/15 hover:bg-accent`}>Get in touch</a>
-          </div>
-        </section>
-
-        {/* Results */}
-        <section aria-label="Results" className="border-y bg-accent-soft">
-          <div className="mx-auto grid max-w-6xl divide-y px-6 md:grid-cols-3 md:divide-x md:divide-y-0">
-            {results.map((r) => (
-              <div key={r.label} className="py-10 md:px-8 md:first:pl-0">
-                <p className="text-5xl font-extrabold tracking-tight text-primary md:text-6xl">{r.n}</p>
-                <p className="mt-3 font-semibold">{r.label}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{r.note}</p>
-              </div>
-            ))}
           </div>
         </section>
 
