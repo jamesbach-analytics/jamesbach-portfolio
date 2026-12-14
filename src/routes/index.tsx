@@ -131,10 +131,9 @@ function Index() {
         {/* Hero */}
         <section className="mx-auto max-w-6xl px-6 pb-16 pt-8 md:pb-20 md:pt-12">
           <div className="relative isolate overflow-hidden rounded-[2rem] bg-intro-surface px-6 py-10 sm:px-10 lg:px-12 lg:py-14">
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-4">
+          <div className="relative">
           <div className="relative z-10 min-w-0">
-          <Eyebrow>Performance marketing · Calgary, Alberta</Eyebrow>
-          <h1 className="mt-6 max-w-xl text-[2.55rem] font-bold leading-[1.1] tracking-[-0.035em] sm:text-5xl lg:text-[3.6rem]">
+          <h1 className="max-w-3xl text-[2.55rem] font-bold leading-[1.1] tracking-[-0.035em] sm:text-5xl lg:text-[3.6rem]">
             <span className="mb-3 block text-xl font-medium tracking-normal text-muted-foreground sm:text-2xl">What interests me is where</span>{" "}
             <span className="block">marketing meets{" "}<span className="text-cap-growth">analytics</span>,</span>{" "}
             <span className="mt-3 block">and insight turns <span className="text-cap-growth">into action.</span></span>
@@ -150,23 +149,13 @@ function Index() {
             <a href="#contact" className={`${pill} border border-foreground/15 hover:bg-accent`}>Get in touch</a>
           </div>
           </div>
-          <div aria-hidden="true" className="pointer-events-none relative -mx-3 h-[360px] sm:h-[420px] lg:-mr-8 lg:h-[510px]">
-            <img src={marketingInsight.url} alt="" width={1152} height={1440} fetchPriority="high" className="intro-artwork absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-multiply" />
-            <div className="absolute left-1/2 top-1/2 h-[76%] w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/15" />
-            <div className="absolute left-1/2 top-1/2 h-[50%] w-[58%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/15" />
-            <div className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 -rotate-6 items-center justify-center rounded-[2rem] bg-primary text-4xl font-extrabold tracking-[-0.08em] text-primary-foreground shadow-xl sm:h-28 sm:w-28">JB<span className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-2 border-intro-surface bg-cap-growth" /></div>
-            {[
-              { name: "Insights", icon: Lightbulb, position: "left-[8%] top-[11%] -rotate-6", theme: "bg-cap-growth-soft text-cap-growth" },
-              { name: "Analytics", icon: ChartNoAxesCombined, position: "right-[4%] top-[14%] rotate-6", theme: "bg-cap-campaign-soft text-cap-campaign" },
-              { name: "Monitor", icon: Activity, position: "left-[1%] top-[46%] -rotate-3", theme: "bg-cap-insight-soft text-cap-insight" },
-              { name: "Optimize", icon: SlidersHorizontal, position: "right-[0%] top-[53%] rotate-6", theme: "bg-cap-growth-soft text-cap-growth" },
-              { name: "Automation", icon: Workflow, position: "bottom-[3%] left-[25%] -rotate-3", theme: "bg-cap-insight-soft text-cap-insight" },
-            ].map((item) => (
-              <div key={item.name} className={`absolute flex flex-col items-center gap-2 rounded-2xl border border-background/80 px-4 py-3 shadow-sm sm:px-5 sm:py-4 ${item.position} ${item.theme}`}>
-                <item.icon className="h-8 w-8 sm:h-10 sm:w-10" strokeWidth={1.6} />
-                <span className="text-xs font-semibold sm:text-sm">{item.name}</span>
-              </div>
-            ))}
+          <div aria-hidden="true" className="pointer-events-none absolute -inset-x-6 -inset-y-10 -z-10 overflow-hidden sm:-inset-x-10 lg:-inset-x-12 lg:-inset-y-14">
+            <img src={marketingInsight.url} alt="" width={1152} height={1440} fetchPriority="high" className="intro-artwork absolute -right-20 top-0 h-full w-[65%] object-cover opacity-[0.07] mix-blend-multiply" />
+            <Lightbulb className="absolute right-[8%] top-[8%] h-20 w-20 rotate-12 text-cap-growth opacity-[0.12]" strokeWidth={1} />
+            <ChartNoAxesCombined className="absolute right-[22%] top-[38%] h-28 w-28 -rotate-12 text-cap-campaign opacity-[0.08]" strokeWidth={1} />
+            <Activity className="absolute bottom-[12%] left-[45%] h-20 w-20 -rotate-6 text-cap-insight opacity-[0.08]" strokeWidth={1} />
+            <SlidersHorizontal className="absolute bottom-[6%] right-[7%] h-20 w-20 rotate-12 text-cap-growth opacity-[0.12]" strokeWidth={1} />
+            <Workflow className="absolute right-[2%] top-[51%] h-24 w-24 -rotate-6 text-cap-insight opacity-[0.1]" strokeWidth={1} />
           </div>
           </div>
           </div>
