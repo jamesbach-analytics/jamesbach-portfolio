@@ -142,7 +142,7 @@ function Index() {
         {/* Work */}
         <section id="work" className="mx-auto max-w-6xl scroll-mt-8 px-6 py-24">
           <Eyebrow>Selected work</Eyebrow>
-          <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">Six months on one SaaS product, from listing to revenue</h2>
+          <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">Growing a SaaS product, from acquisition to retention</h2>
 
           <article className="mt-14 overflow-hidden rounded-3xl bg-case-a-soft">
             <div className="grid gap-10 p-8 md:grid-cols-[1.3fr_1fr] md:p-14">
@@ -298,7 +298,7 @@ function BonResults() {
     <figure className="self-center overflow-hidden rounded-2xl bg-background shadow-[0_20px_50px_-25px_var(--case-a)]">
       <div className="bg-gradient-bon px-6 py-5 text-primary-foreground md:px-8">
         <figcaption className="text-xs font-semibold uppercase tracking-[0.16em] opacity-80">
-          What changed in six months
+          Growth marketing results in 2026
         </figcaption>
       </div>
       <div className="p-6 md:p-8">
