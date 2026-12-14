@@ -113,7 +113,6 @@ function Index() {
           </span>
           <span className="flex flex-col">
             <span className="text-2xl font-extrabold leading-none tracking-[-0.055em]">James <span className="font-serif text-[1.2em] font-normal italic text-primary">Bach</span><span aria-hidden="true" className="text-cap-growth">.</span></span>
-            <span className="mt-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Marketing × Measurement</span>
           </span>
         </a>
         <nav className="hidden gap-6 text-sm text-muted-foreground md:flex">
