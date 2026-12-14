@@ -28,9 +28,9 @@ const EMAIL = "jamesbach.tg@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/jamesbachtg/";
 
 const results = [
-  { n: "+22.2%", label: "Monthly recurring revenue", note: "Over six months, at BON Loyalty" },
-  { n: "15,000+", label: "App installs", note: "At roughly 20% listing-to-install conversion" },
-  { n: "+15%", label: "Return on ad spend", note: "Average lift after rebuilding client budget allocation" },
+  { n: "4", label: "SaaS products", note: "Acquisition, activation and retention" },
+  { n: "3", label: "Markets worked in", note: "Canada, Australia, Vietnam" },
+  { n: "9", label: "Years in digital marketing", note: "2017 – present" },
 ];
 
 const capabilities = [
