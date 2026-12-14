@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       { title: "James Bach — Performance Marketing, Calgary" },
       { name: "description", content: "Performance marketer in Calgary. Paid acquisition, GA4 measurement and revenue growth for SaaS products." },
       { property: "og:title", content: "James Bach — Performance Marketing, Calgary" },
-      { property: "og:description", content: "Paid acquisition, measurement and revenue growth. Open to Digital Performance Marketing and Media Strategy roles in Alberta." },
+      { property: "og:description", content: "Paid acquisition, measurement and revenue growth. Open to Digital Performance Marketing and Analytics roles in Alberta." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -280,7 +280,7 @@ function Index() {
         <section id="contact" className="mx-auto max-w-6xl scroll-mt-8 px-6 pb-16">
           <div className="rounded-[2.5rem] bg-primary px-8 py-16 text-primary-foreground md:px-16 md:py-20">
             <h2 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-              Open to Digital Performance Marketing and Media Strategy roles
+              Open to Digital Performance Marketing and Analytics roles
             </h2>
             <p className="mt-5 text-lg opacity-80">Based in Calgary, applying across Alberta.</p>
             <div className="mt-10 flex flex-wrap gap-3">
