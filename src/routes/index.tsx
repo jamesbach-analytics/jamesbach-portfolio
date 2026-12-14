@@ -9,6 +9,7 @@ import gamuda from "@/assets/clients/gamuda-land.png.asset.json";
 import bon from "@/assets/clients/bon-loyalty.svg.asset.json";
 import moosedesk from "@/assets/clients/moosedesk.png.asset.json";
 import moosewa from "@/assets/clients/moosewhatsapp.svg.asset.json";
+import { platforms } from "@/platform-icons";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -81,8 +82,6 @@ function ClientMarquee() {
     </section>
   );
 }
-
-const platforms = ["Meta Ads", "Google Ads", "Google Analytics 4", "Google Tag Manager", "Looker Studio", "Power BI"];
 
 const employers = [
   { org: "NestUp Technology", role: "Growth Marketing Lead", industry: "Shopify Apps", place: "Canada", years: "2025 – present" },
@@ -195,13 +194,20 @@ function Index() {
         <section id="credentials" className="border-t">
           <div className="mx-auto max-w-6xl scroll-mt-8 px-6 py-24">
             <Eyebrow>Credentials</Eyebrow>
-            <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">Tools, teams and training</h2>
+            <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">Platforms, experience and education</h2>
 
             <div className="mt-14 grid gap-14 md:grid-cols-[1fr_2fr]">
               <h3 className="text-lg font-bold">Platforms</h3>
               <ul className="flex flex-wrap gap-2">
                 {platforms.map((p) => (
-                  <li key={p} className="rounded-full border px-4 py-2 text-sm font-medium">{p}</li>
+                  <li key={p.name} className="flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium">
+                    <svg viewBox={p.viewBox} aria-hidden="true" fill="currentColor" className="h-4 w-4 shrink-0 opacity-70">
+                      {p.paths.map((d, i) => (
+                        <path key={i} d={d} />
+                      ))}
+                    </svg>
+                    {p.name}
+                  </li>
                 ))}
               </ul>
 
