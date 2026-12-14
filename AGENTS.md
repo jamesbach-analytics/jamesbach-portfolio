@@ -32,3 +32,4 @@ use the editor.
 - Single-page site: all sections live in src/routes/index.tsx with hash anchors; no backend. Why: the brief asks for one deploy-ready page.
 - CV PDF lives at public/james-bach-cv.pdf. Why: linked directly by the Download CV button.
 - Capability cards use semantic color pairs and decorative Lucide icon compositions, not charts with invented data. Why: adds visual character without implying unsupported results.
+- Keep platform icons and category membership in src/platform-icons.ts. Why: tool logos and grouping share a single source of truth.

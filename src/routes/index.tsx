@@ -9,7 +9,7 @@ import gamuda from "@/assets/clients/gamuda-land.png.asset.json";
 import bon from "@/assets/clients/bon-loyalty.svg.asset.json";
 import moosedesk from "@/assets/clients/moosedesk.png.asset.json";
 import moosewa from "@/assets/clients/moosewhatsapp.svg.asset.json";
-import { platforms } from "@/platform-icons";
+import { platforms, platformCategories } from "@/platform-icons";
 import lethbridgeLogo from "@/assets/education/lethbridge-logo.svg.asset.json";
 import greenwichLogo from "@/assets/education/greenwich-logo.png.asset.json";
 
@@ -219,18 +219,25 @@ function Index() {
 
             <div className="mt-14 grid gap-14 md:grid-cols-[1fr_2fr]">
               <h3 className="text-lg font-bold">Platforms I work with</h3>
-              <ul className="flex flex-wrap gap-2">
-                {platforms.map((p) => (
-                  <li key={p.name} className="flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium">
-                    <svg viewBox={p.viewBox} aria-hidden="true" fill="currentColor" className="h-4 w-4 shrink-0 opacity-70">
-                      {p.paths.map((d, i) => (
-                        <path key={i} d={d} />
+              <div className="min-w-0 space-y-6">
+                {platformCategories.map((category) => (
+                  <div key={category.name}>
+                    <h4 className="mb-3 text-sm font-semibold text-primary">{category.name}</h4>
+                    <ul aria-label={category.name} className="flex flex-wrap gap-2">
+                      {platforms.filter((p) => category.tools.includes(p.name)).map((p) => (
+                        <li key={p.name} className="flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium">
+                          <svg viewBox={p.viewBox} aria-hidden="true" fill="currentColor" className="h-4 w-4 shrink-0 opacity-70">
+                            {p.paths.map((d, i) => (
+                              <path key={i} d={d} />
+                            ))}
+                          </svg>
+                          {p.name}
+                        </li>
                       ))}
-                    </svg>
-                    {p.name}
-                  </li>
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
 
               <h3 className="text-lg font-bold">Experience</h3>
               <ul className="divide-y border-y">
