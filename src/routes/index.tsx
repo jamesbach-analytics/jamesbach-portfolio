@@ -10,6 +10,8 @@ import bon from "@/assets/clients/bon-loyalty.svg.asset.json";
 import moosedesk from "@/assets/clients/moosedesk.png.asset.json";
 import moosewa from "@/assets/clients/moosewhatsapp.svg.asset.json";
 import { platforms } from "@/platform-icons";
+import lethbridgeLogo from "@/assets/education/lethbridge-logo.svg.asset.json";
+import greenwichLogo from "@/assets/education/greenwich-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -92,8 +94,8 @@ const employers = [
 ];
 
 const education = [
-  { s: "University of Lethbridge, Dhillon School of Business", d: "MSc, Business Analytics", y: "2025 – 2026" },
-  { s: "University of Greenwich", d: "Bachelor's, Marketing Management", y: "2013 – 2017" },
+  { s: "University of Lethbridge, Dhillon School of Business", d: "MSc, Business Analytics", y: "2025 – 2026", logo: lethbridgeLogo.url, logoStyle: "bg-foreground" },
+  { s: "University of Greenwich", d: "Bachelor's, Marketing Management", y: "2013 – 2017", logo: greenwichLogo.url, logoStyle: "bg-background border" },
 ];
 
 const pill = "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors";
@@ -247,9 +249,14 @@ function Index() {
               <ul className="divide-y border-y">
                 {education.map((e) => (
                   <li key={e.s} className="grid gap-1 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
-                    <div className="min-w-0">
-                      <p className="font-semibold">{e.d}</p>
-                      <p className="text-sm text-muted-foreground">{e.s}</p>
+                    <div className="flex min-w-0 items-center gap-4">
+                      <div className={`flex h-16 w-28 shrink-0 items-center justify-center rounded-xl p-3 ${e.logoStyle}`}>
+                        <img src={e.logo} alt={`${e.s} logo`} loading="lazy" width={100} height={40} className="h-full w-full object-contain" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-semibold">{e.d}</p>
+                        <p className="text-sm text-muted-foreground">{e.s}</p>
+                      </div>
                     </div>
                     <p className="text-sm tabular-nums text-muted-foreground">{e.y}</p>
                   </li>
@@ -275,10 +282,6 @@ function Index() {
               </a>
             </div>
           </div>
-          <footer className="flex flex-wrap justify-between gap-4 pt-10 text-sm text-muted-foreground">
-            <p>James Bach</p>
-            <a href="/james-bach-cv.pdf" download className="hover:text-foreground">Download CV</a>
-          </footer>
         </section>
       </main>
     </div>
