@@ -93,7 +93,7 @@ const employers = [
 
 const education = [
   { s: "University of Lethbridge, Dhillon School of Business", d: "MSc, Business Analytics", y: "2025 – 2026" },
-  { s: "University of Greenwich", d: "Bachelor's, Marketing Management", y: "2013 – 2016" },
+  { s: "University of Greenwich", d: "Bachelor's, Marketing Management", y: "2013 – 2017" },
 ];
 
 const pill = "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors";
