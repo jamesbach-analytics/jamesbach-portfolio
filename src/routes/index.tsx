@@ -115,7 +115,7 @@ function Index() {
             <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-background bg-cap-growth" />
           </span>
           <span className="flex flex-col">
-            <span className="text-2xl font-extrabold leading-none tracking-[-0.055em]">James <span className="font-serif text-[1.2em] font-normal italic text-primary">Bach</span><span aria-hidden="true" className="text-cap-growth">.</span></span>
+            <span className="text-2xl font-extrabold leading-none tracking-[-0.055em]">James <span className="text-primary">Bach</span><span aria-hidden="true" className="text-cap-growth">.</span></span>
           </span>
         </a>
         <nav className="hidden gap-6 text-sm text-muted-foreground md:flex">
@@ -136,7 +136,7 @@ function Index() {
           <Eyebrow>Performance marketing · Calgary, Alberta</Eyebrow>
           <h1 className="mt-6 max-w-xl text-[2.55rem] font-bold leading-[1.1] tracking-[-0.035em] sm:text-5xl lg:text-[3.6rem]">
             <span className="mb-3 block text-xl font-medium tracking-normal text-muted-foreground sm:text-2xl">What interests me is where</span>{" "}
-            <span className="block">marketing meets{" "}<span className="font-serif text-[1.18em] font-normal italic text-primary">analytics</span>,</span>{" "}
+            <span className="block">marketing meets{" "}<span className="text-cap-growth">analytics</span>,</span>{" "}
             <span className="mt-3 block">and insight turns <span className="text-cap-growth">into action.</span></span>
           </h1>
           <p className="mt-7 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -210,7 +210,7 @@ function Index() {
           <div className="mx-auto max-w-6xl scroll-mt-8 px-6 py-24">
             <Eyebrow>What I do</Eyebrow>
             <h2 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">
-              Campaigns, insights and <span className="font-serif italic text-primary">customer growth</span>
+              Campaigns, insights and <span className="text-primary">customer growth</span>
             </h2>
             <div className="mt-14 grid gap-6 md:grid-cols-3">
               {capabilities.map((c, i) => (

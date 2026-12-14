@@ -31,7 +31,6 @@
 
 @theme inline {
   --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --color-intro-surface: var(--intro-surface);
   --color-case-a: var(--case-a);
   --color-case-a-soft: var(--case-a-soft);
