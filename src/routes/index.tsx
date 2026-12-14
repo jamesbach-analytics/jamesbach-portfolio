@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Download, Mail, Linkedin, Pause, Play } from "lucide-react";
+import { Download, Mail, Linkedin, Pause, Play } from "lucide-react";
 import ofx from "@/assets/clients/ofx.png.asset.json";
 import flightCentre from "@/assets/clients/flight-centre.webp.asset.json";
 import lornaJane from "@/assets/clients/lorna-jane.svg.asset.json";
@@ -161,7 +161,7 @@ function Index() {
         {/* Work */}
         <section id="work" className="mx-auto max-w-6xl scroll-mt-8 px-6 py-24">
           <Eyebrow>Selected work</Eyebrow>
-          <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">Two pieces of recent work</h2>
+          <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">Recent work</h2>
 
           <article className="mt-14 overflow-hidden rounded-3xl bg-case-a-soft">
             <div className="grid gap-10 p-8 md:grid-cols-[1.3fr_1fr] md:p-14">
@@ -186,29 +186,6 @@ function Index() {
                 </Block>
               </div>
               <BonResults />
-            </div>
-          </article>
-
-          <article className="mt-8 overflow-hidden rounded-3xl bg-case-b-soft">
-            <div className="grid gap-10 p-8 md:grid-cols-[1.3fr_1fr] md:p-14">
-              <div>
-                <Tags color="text-case-b" items={["SaaS", "Website", "Live"]} />
-                <h3 className="mt-5 text-3xl font-bold leading-tight tracking-tight md:text-4xl">Rebuilding bonloyalty.com</h3>
-                <Block title="What it needed to do" color="text-case-b">
-                  Carry the product from app-store listing to signup — explain points, referrals and VIP tiers to a
-                  Shopify merchant in one scroll, and give enterprise buyers the security and integration answers they
-                  ask for before a demo.
-                </Block>
-                <Block title="What is there now" color="text-case-b">
-                  A single scrolling page — hero, feature tabs, customization, a why-us grid, integrations, security,
-                  merchant testimonials and a closing call to action. Still live.
-                </Block>
-                <a href="https://bonloyalty.com/" target="_blank" rel="noreferrer"
-                  className={`${pill} mt-8 bg-case-b text-primary-foreground hover:opacity-90`}>
-                  Visit bonloyalty.com <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </div>
-              <PageOutline />
             </div>
           </article>
         </section>
@@ -371,22 +348,6 @@ function BonResults() {
           <p className="mt-1 text-sm opacity-80">Monthly recurring revenue</p>
         </div>
       </div>
-    </figure>
-  );
-}
-
-function PageOutline() {
-  const parts = ["Hero", "Feature tabs", "Customization", "Why-us grid", "Integrations", "Security", "Merchant testimonials", "Closing call to action"];
-  return (
-    <figure className="self-center rounded-2xl bg-background p-6 md:p-8">
-      <figcaption className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Page structure, top to bottom</figcaption>
-      <ol className="mt-6 space-y-2">
-        {parts.map((p, i) => (
-          <li key={p} className="flex items-center gap-3 rounded-full border px-4 py-2 text-sm">
-            <span className="w-5 tabular-nums text-case-b">{i + 1}</span>{p}
-          </li>
-        ))}
-      </ol>
     </figure>
   );
 }
