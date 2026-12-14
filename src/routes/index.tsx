@@ -226,11 +226,14 @@ function Index() {
                     <ul aria-label={category.name} className="flex flex-wrap gap-2">
                       {platforms.filter((p) => category.tools.includes(p.name)).map((p) => (
                         <li key={p.name} className="flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium">
-                          <svg viewBox={p.viewBox} aria-hidden="true" fill="currentColor" className="h-4 w-4 shrink-0 opacity-70">
-                            {p.paths.map((d, i) => (
-                              <path key={i} d={d} />
-                            ))}
-                          </svg>
+                          <img
+                            src={`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${p.viewBox}">${p.body}</svg>`)}`}
+                            alt=""
+                            width={20}
+                            height={20}
+                            loading="lazy"
+                            className="h-5 w-5 shrink-0 object-contain"
+                          />
                           {p.name}
                         </li>
                       ))}

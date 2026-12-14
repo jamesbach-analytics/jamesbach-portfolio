@@ -33,3 +33,4 @@ use the editor.
 - CV PDF lives at public/james-bach-cv.pdf. Why: linked directly by the Download CV button.
 - Capability cards use semantic color pairs and decorative Lucide icon compositions, not charts with invented data. Why: adds visual character without implying unsupported results.
 - Keep platform icons and category membership in src/platform-icons.ts. Why: tool logos and grouping share a single source of truth.
+- Render platform brand SVGs as isolated images with original fills and gradients. Why: preserves brand colors and prevents SVG gradient ID collisions.
