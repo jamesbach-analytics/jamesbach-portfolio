@@ -218,7 +218,7 @@ function Index() {
             <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">Platforms, experience and education</h2>
 
             <div className="mt-14 grid gap-14 md:grid-cols-[1fr_2fr]">
-              <h3 className="text-lg font-bold">Platforms</h3>
+              <h3 className="text-lg font-bold">Platforms I work with</h3>
               <ul className="flex flex-wrap gap-2">
                 {platforms.map((p) => (
                   <li key={p.name} className="flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium">
