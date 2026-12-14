@@ -321,10 +321,10 @@ function Block({ title, color, children }: { title: string; color: string; child
 }
 
 const bonLevers = [
-  { a: "App store listing optimization", m: "Page view to install conversion", v: "14.7% → 18.3%", d: "+24.5%" },
-  { a: "Traffic quality filtering", m: "Churn", v: "6.5% → 5.3%", d: "−18.5%" },
-  { a: "Upsell and expansion campaigns", m: "Average revenue per user", v: "$51 → $58.77", d: "+15.3%" },
-  { a: "Retention lifecycle campaigns", m: "Active subscribers", v: "Installs fell 93%, subscribers still up", d: "+17%" },
+  { a: "App store listing optimization", m: "Page view to install conversion", v: "+24.5%" },
+  { a: "Traffic quality filtering", m: "Churn", v: "−18.5%" },
+  { a: "Upsell and expansion campaigns", m: "Average revenue per user", v: "+15.3%" },
+  { a: "Retention lifecycle campaigns", m: "Active subscribers", v: "+17%" },
 ];
 
 function BonResults() {
@@ -355,25 +355,20 @@ function BonResults() {
 
         <ul className="mt-7 divide-y border-y">
           {bonLevers.map((l) => (
-            <li key={l.a} className="py-4 first:pt-0 last:pb-0">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold">{l.a}</p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">{l.m}</p>
-                </div>
-                <span className="shrink-0 rounded-full bg-case-a-soft px-2.5 py-1 text-xs font-bold tabular-nums text-case-a">
-                  {l.d}
-                </span>
+            <li key={l.a} className="flex items-baseline justify-between gap-4 py-4 first:pt-0 last:pb-0">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold">{l.a}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{l.m}</p>
               </div>
-              <p className="mt-2 text-lg font-bold tracking-tight tabular-nums text-case-a">{l.v}</p>
+              <p className="shrink-0 text-xl font-extrabold tracking-tight tabular-nums text-case-a">{l.v}</p>
             </li>
           ))}
         </ul>
 
         <div className="mt-7 rounded-2xl bg-gradient-bon p-5 text-primary-foreground">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] opacity-80">Combined effect</p>
-          <p className="mt-2 text-2xl font-extrabold tracking-tight tabular-nums">$97.6K → $119.3K</p>
-          <p className="mt-1 text-sm opacity-80">Monthly recurring revenue, up 22.2%</p>
+          <p className="mt-2 text-3xl font-extrabold tracking-tight tabular-nums">+22.2%</p>
+          <p className="mt-1 text-sm opacity-80">Monthly recurring revenue</p>
         </div>
       </div>
     </figure>
