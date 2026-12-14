@@ -2,3 +2,5 @@
 - [x] Add official university logos to Education.
 - [x] Remove the repeated name and CV link beneath Contact.
 - [x] Review alternatives to “Selected work” for the BON case study section.
+- [x] Restyle the opening headline and add colorful conceptual artwork; verify desktop and mobile.
+- [x] Refine the illustration around insights, analytics, monitoring, optimization and automation.

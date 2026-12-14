@@ -32,6 +32,7 @@
 @theme inline {
   --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --color-intro-surface: var(--intro-surface);
   --color-case-a: var(--case-a);
   --color-case-a-soft: var(--case-a-soft);
   --color-case-a-pink: var(--case-a-pink);
@@ -87,6 +88,7 @@
 }
 
 :root {
+  --intro-surface: oklch(0.975 0.012 85);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.17 0.01 265);
@@ -136,6 +138,7 @@
 }
 
 .dark {
+  --intro-surface: oklch(0.23 0.015 265);
   color-scheme: dark;
   --cap-campaign: oklch(0.8 0.12 280);
   --cap-campaign-soft: oklch(0.24 0.045 280);
@@ -204,4 +207,8 @@
 
 @utility bg-gradient-bon {
   background-image: var(--gradient-bon);
+}
+
+@utility intro-artwork {
+  mask-image: radial-gradient(ellipse at center, black 42%, transparent 72%);
 }

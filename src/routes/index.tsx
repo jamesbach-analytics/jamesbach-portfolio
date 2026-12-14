@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Download, Mail, Linkedin, Pause, Play, Megaphone, Target, MousePointer2, ChartNoAxesCombined, ScanLine, Search, Sprout, Heart, Repeat2 } from "lucide-react";
+import { Download, Mail, Linkedin, Pause, Play, Megaphone, Target, MousePointer2, ChartNoAxesCombined, ScanLine, Search, Sprout, Heart, Repeat2, Lightbulb, Activity, SlidersHorizontal, Workflow } from "lucide-react";
 import ofx from "@/assets/clients/ofx.png.asset.json";
 import flightCentre from "@/assets/clients/flight-centre.webp.asset.json";
 import lornaJane from "@/assets/clients/lorna-jane.svg.asset.json";
@@ -12,6 +12,7 @@ import moosewa from "@/assets/clients/moosewhatsapp.svg.asset.json";
 import { platforms, platformCategories } from "@/platform-icons";
 import lethbridgeLogo from "@/assets/education/lethbridge-logo.svg.asset.json";
 import greenwichLogo from "@/assets/education/greenwich-logo.png.asset.json";
+import marketingInsight from "@/assets/marketing-insight.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -128,21 +129,46 @@ function Index() {
 
       <main id="top">
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-6 pb-20 pt-14 md:pt-24">
+        <section className="mx-auto max-w-6xl px-6 pb-16 pt-8 md:pb-20 md:pt-12">
+          <div className="relative isolate overflow-hidden rounded-[2rem] bg-intro-surface px-6 py-10 sm:px-10 lg:px-12 lg:py-14">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-4">
+          <div className="relative z-10 min-w-0">
           <Eyebrow>Performance marketing · Calgary, Alberta</Eyebrow>
-          <h1 className="mt-6 max-w-5xl text-5xl font-extrabold leading-[1.02] tracking-[-0.035em] md:text-7xl lg:text-[5.5rem]">
-            What interests me is where marketing meets{" "}
-            <span className="font-serif font-normal italic text-primary">analytics</span>, and insight turns into action.
+          <h1 className="mt-6 max-w-xl text-[2.55rem] font-bold leading-[1.1] tracking-[-0.035em] sm:text-5xl lg:text-[3.6rem]">
+            <span className="mb-3 block text-xl font-medium tracking-normal text-muted-foreground sm:text-2xl">What interests me is where</span>{" "}
+            <span className="block">marketing meets{" "}<span className="font-serif text-[1.18em] font-normal italic text-primary">analytics</span>,</span>{" "}
+            <span className="mt-3 block">and insight turns <span className="text-cap-growth">into action.</span></span>
           </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-7 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
             I bring paid media, marketing analytics and customer growth together — connecting campaign decisions
             to business goals, from reaching new audiences to converting and retaining customers.
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <a href="/james-bach-cv.pdf" download className={`${pill} bg-primary text-primary-foreground hover:bg-primary/90`}>
               <Download className="h-4 w-4" /> Download CV
             </a>
             <a href="#contact" className={`${pill} border border-foreground/15 hover:bg-accent`}>Get in touch</a>
+          </div>
+          </div>
+          <div aria-hidden="true" className="pointer-events-none relative -mx-3 h-[360px] sm:h-[420px] lg:-mr-8 lg:h-[510px]">
+            <img src={marketingInsight.url} alt="" width={1152} height={1440} fetchPriority="high" className="intro-artwork absolute inset-0 h-full w-full object-cover opacity-15 mix-blend-multiply" />
+            <div className="absolute left-1/2 top-1/2 h-[76%] w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/15" />
+            <div className="absolute left-1/2 top-1/2 h-[50%] w-[58%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/15" />
+            <div className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 -rotate-6 items-center justify-center rounded-[2rem] bg-primary text-4xl font-extrabold tracking-[-0.08em] text-primary-foreground shadow-xl sm:h-28 sm:w-28">JB<span className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-2 border-intro-surface bg-cap-growth" /></div>
+            {[
+              { name: "Insights", icon: Lightbulb, position: "left-[8%] top-[11%] -rotate-6", theme: "bg-cap-growth-soft text-cap-growth" },
+              { name: "Analytics", icon: ChartNoAxesCombined, position: "right-[4%] top-[14%] rotate-6", theme: "bg-cap-campaign-soft text-cap-campaign" },
+              { name: "Monitor", icon: Activity, position: "left-[1%] top-[46%] -rotate-3", theme: "bg-cap-insight-soft text-cap-insight" },
+              { name: "Optimize", icon: SlidersHorizontal, position: "right-[0%] top-[53%] rotate-6", theme: "bg-cap-growth-soft text-cap-growth" },
+              { name: "Automation", icon: Workflow, position: "bottom-[3%] left-[25%] -rotate-3", theme: "bg-cap-insight-soft text-cap-insight" },
+            ].map((item) => (
+              <div key={item.name} className={`absolute flex flex-col items-center gap-2 rounded-2xl border border-background/80 px-4 py-3 shadow-sm sm:px-5 sm:py-4 ${item.position} ${item.theme}`}>
+                <item.icon className="h-8 w-8 sm:h-10 sm:w-10" strokeWidth={1.6} />
+                <span className="text-xs font-semibold sm:text-sm">{item.name}</span>
+              </div>
+            ))}
+          </div>
+          </div>
           </div>
         </section>
 
