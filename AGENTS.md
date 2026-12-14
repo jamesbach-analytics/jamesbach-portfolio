@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Single-page site: all sections live in src/routes/index.tsx with hash anchors; no backend. Why: the brief asks for one deploy-ready page.
+- CV PDF lives at public/james-bach-cv.pdf. Why: linked directly by the Download CV button.
