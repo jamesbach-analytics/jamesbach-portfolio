@@ -355,12 +355,12 @@ function BonResults() {
 
         <ul className="mt-7 divide-y border-y">
           {bonLevers.map((l) => (
-            <li key={l.a} className="flex items-baseline justify-between gap-4 py-4 first:pt-0 last:pb-0">
-              <div className="min-w-0">
-                <p className="text-sm font-semibold">{l.a}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{l.m}</p>
+            <li key={l.a} className="flex items-center justify-between gap-6 py-4 first:pt-0 last:pb-0">
+              <p className="min-w-0 text-sm font-semibold">{l.a}</p>
+              <div className="shrink-0 text-right">
+                <p className="text-xs text-muted-foreground">{l.m}</p>
+                <p className="text-xl font-extrabold leading-tight tracking-tight tabular-nums text-case-a">{l.v}</p>
               </div>
-              <p className="shrink-0 text-xl font-extrabold tracking-tight tabular-nums text-case-a">{l.v}</p>
             </li>
           ))}
         </ul>
