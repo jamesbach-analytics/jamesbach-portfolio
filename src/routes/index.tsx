@@ -150,7 +150,7 @@ function Index() {
 
         {/* Work */}
         <section id="work" className="mx-auto max-w-6xl scroll-mt-8 px-6 py-24">
-          <Eyebrow>Selected work</Eyebrow>
+          <Eyebrow>Case study</Eyebrow>
           <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">Growing a SaaS product, from acquisition to retention</h2>
 
           <article className="mt-14 overflow-hidden rounded-3xl bg-case-a-soft">
