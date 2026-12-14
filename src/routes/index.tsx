@@ -28,7 +28,7 @@ const EMAIL = "jamesbach.tg@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/jamesbachtg/";
 
 const results = [
-  { n: "+20%", label: "Monthly recurring revenue", note: "Over 12 months, across four SaaS products" },
+  { n: "+22.2%", label: "Monthly recurring revenue", note: "Over six months, at BON Loyalty" },
   { n: "15,000+", label: "App installs", note: "At roughly 20% listing-to-install conversion" },
   { n: "+15%", label: "Return on ad spend", note: "Average lift after rebuilding client budget allocation" },
 ];
@@ -185,7 +185,7 @@ function Index() {
                   down over the same period.
                 </Block>
               </div>
-              <RankVisual />
+              <BonResults />
             </div>
           </article>
 
@@ -320,7 +320,14 @@ function Block({ title, color, children }: { title: string; color: string; child
   );
 }
 
-function RankVisual() {
+const bonLevers = [
+  { a: "App store listing optimization", m: "Page view to install conversion", v: "14.7% → 18.3%", d: "+24.5%" },
+  { a: "Traffic quality filtering", m: "Churn", v: "6.5% → 5.3%", d: "−18.5%" },
+  { a: "Upsell and expansion campaigns", m: "Average revenue per user", v: "$51 → $58.77", d: "+15.3%" },
+  { a: "Retention lifecycle campaigns", m: "Active subscribers", v: "Installs fell 93%, subscribers still up", d: "+17%" },
+];
+
+function BonResults() {
   const ranks = [1, 2, 3, 4, 5];
   return (
     <figure className="self-center overflow-hidden rounded-2xl bg-background shadow-[0_20px_50px_-25px_var(--case-a)]">
@@ -329,7 +336,7 @@ function RankVisual() {
           What changed in six months
         </figcaption>
       </div>
-      <div className="space-y-6 p-6 md:p-8">
+      <div className="p-6 md:p-8">
         <div>
           <p className="text-sm font-semibold">Loyalty category rank, Shopify App Store</p>
           <div className="mt-3 flex items-center gap-2">
@@ -345,21 +352,28 @@ function RankVisual() {
           </div>
           <p className="mt-2 text-xs text-muted-foreground">Dashed: starting position. Filled: six months later.</p>
         </div>
-        <div className="grid grid-cols-2 gap-3 [&_.text-3xl]:text-2xl sm:[&_.text-3xl]:text-3xl">
-          <div className="rounded-2xl bg-case-a-soft p-4">
-            <p className="text-3xl font-extrabold tracking-tight text-case-a">+25%</p>
-            <p className="mt-1 text-sm font-semibold">Organic traffic</p>
-            <p className="text-xs text-muted-foreground">Over the same six months</p>
-          </div>
-          <div className="rounded-2xl bg-case-a-soft p-4">
-            <p className="whitespace-nowrap text-3xl font-extrabold tracking-tight text-case-a">5th → 2nd</p>
-            <p className="mt-1 text-sm font-semibold">Category position</p>
-            <p className="text-xs text-muted-foreground">Within six months</p>
-          </div>
-          <div className="col-span-2 rounded-2xl bg-case-a-soft p-4">
-            <p className="text-sm font-semibold">Retention improved, churn down</p>
-            <p className="text-xs text-muted-foreground">Over the same period, feeding back into ranking</p>
-          </div>
+
+        <ul className="mt-7 divide-y border-y">
+          {bonLevers.map((l) => (
+            <li key={l.a} className="py-4 first:pt-0 last:pb-0">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold">{l.a}</p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{l.m}</p>
+                </div>
+                <span className="shrink-0 rounded-full bg-case-a-soft px-2.5 py-1 text-xs font-bold tabular-nums text-case-a">
+                  {l.d}
+                </span>
+              </div>
+              <p className="mt-2 text-lg font-bold tracking-tight tabular-nums text-case-a">{l.v}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-7 rounded-2xl bg-gradient-bon p-5 text-primary-foreground">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] opacity-80">Combined effect</p>
+          <p className="mt-2 text-2xl font-extrabold tracking-tight tabular-nums">$97.6K → $119.3K</p>
+          <p className="mt-1 text-sm opacity-80">Monthly recurring revenue, up 22.2%</p>
         </div>
       </div>
     </figure>
