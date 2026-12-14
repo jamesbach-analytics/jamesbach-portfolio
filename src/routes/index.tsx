@@ -150,19 +150,18 @@ function Index() {
                 <img src={bon.url} alt="BON Loyalty" className="mb-6 h-9 w-auto" />
                 <Tags color="text-case-a" items={["SaaS", "Growth marketing", "2026"]} />
                 <h3 className="mt-5 text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-                  Moving BON Loyalty from fifth to second in its category
+                  Moving BON Loyalty from fifth to second for “loyalty” search
                 </h3>
                 <Block title="Challenge" color="text-case-a">
-                  BON Loyalty sat fifth in the loyalty category on the Shopify App Store. Category rank decides how
-                  much of the store's own search traffic an app sees, so position was capping acquisition before any
-                  campaign could help.
+                  BON Loyalty ranked fifth in Shopify App Store search results for the keyword “loyalty”. Improving
+                  its position was an opportunity to reach more merchants searching for a loyalty app.
                 </Block>
                 <Block title="Approach" color="text-case-a">
                   Treat store search as the primary acquisition channel rather than a side effect of paid media, and
                   work the listing and the retention numbers that feed ranking.
                 </Block>
                 <Block title="Result" color="text-case-a">
-                  Second in category within six months, organic traffic up 25%, and retention improved with churn
+                  Second in search results for “loyalty” on the Shopify App Store, organic traffic up 25%, and retention improved with churn
                   down over the same period.
                 </Block>
               </div>
@@ -303,7 +302,7 @@ function BonResults() {
       </div>
       <div className="p-6 md:p-8">
         <div>
-          <p className="text-sm font-semibold">Loyalty category rank, Shopify App Store</p>
+          <p className="text-sm font-semibold">Search ranking for “loyalty”, Shopify App Store</p>
           <div className="mt-3 flex items-center gap-2">
             {ranks.map((r) => {
               const before = r === 5;
@@ -315,7 +314,7 @@ function BonResults() {
               );
             })}
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">Dashed: starting position. Filled: six months later.</p>
+          <p className="mt-2 text-xs text-muted-foreground">Dashed: starting position #5. Filled: improved position #2.</p>
         </div>
 
         <ul className="mt-7 divide-y border-y">
