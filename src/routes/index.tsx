@@ -150,19 +150,19 @@ function Index() {
                 <img src={bon.url} alt="BON Loyalty" className="mb-6 h-9 w-auto" />
                 <Tags color="text-case-a" items={["SaaS", "Growth marketing", "2026"]} />
                 <h3 className="mt-5 text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-                  Moving BON Loyalty from fifth to second for “loyalty” search
+                  Growing BON Loyalty through conversion, retention and expansion
                 </h3>
                 <Block title="Challenge" color="text-case-a">
-                  BON Loyalty ranked fifth in Shopify App Store search results for the keyword “loyalty”. Improving
-                  its position was an opportunity to reach more merchants searching for a loyalty app.
+                  Growth meant looking beyond acquisition volume: improving how app-store visitors converted,
+                  attracting better-fit users and helping existing customers stay and expand.
                 </Block>
                 <Block title="Approach" color="text-case-a">
-                  Treat store search as the primary acquisition channel rather than a side effect of paid media, and
-                  work the listing and the retention numbers that feed ranking.
+                  I worked across four connected areas: app-store listing optimization, traffic quality filtering,
+                  upsell and expansion campaigns, and retention lifecycle campaigns.
                 </Block>
                 <Block title="Result" color="text-case-a">
-                  Second in search results for “loyalty” on the Shopify App Store, organic traffic up 25%, and retention improved with churn
-                  down over the same period.
+                  Listing conversion increased, churn fell, and average revenue per user and active subscribers grew.
+                  Together, these improvements supported a 22.2% increase in monthly recurring revenue.
                 </Block>
               </div>
               <BonResults />
@@ -304,7 +304,6 @@ const bonLevers = [
 ];
 
 function BonResults() {
-  const ranks = [1, 2, 3, 4, 5];
   return (
     <figure className="self-center overflow-hidden rounded-2xl bg-background shadow-[0_20px_50px_-25px_var(--case-a)]">
       <div className="bg-gradient-bon px-6 py-5 text-primary-foreground md:px-8">
@@ -313,27 +312,11 @@ function BonResults() {
         </figcaption>
       </div>
       <div className="p-6 md:p-8">
-        <div>
-          <p className="text-sm font-semibold">Search ranking for “loyalty”, Shopify App Store</p>
-          <div className="mt-3 flex items-center gap-2">
-            {ranks.map((r) => {
-              const before = r === 5;
-              const after = r === 2;
-              return (
-                <span key={r} className={`flex h-10 flex-1 items-center justify-center rounded-full text-sm tabular-nums ${after ? "bg-gradient-bon font-bold text-primary-foreground" : before ? "border-2 border-dashed border-case-a-pink text-case-a" : "bg-muted text-muted-foreground"}`}>
-                  #{r}
-                </span>
-              );
-            })}
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground">Dashed: starting position #5. Filled: improved position #2.</p>
-        </div>
-
-        <ul className="mt-7 divide-y border-y">
+        <ul className="divide-y border-y">
           {bonLevers.map((l) => (
-            <li key={l.a} className="flex items-center justify-between gap-6 py-4 first:pt-0 last:pb-0">
+            <li key={l.a} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 py-4">
               <p className="min-w-0 text-sm font-semibold">{l.a}</p>
-              <div className="shrink-0 text-right">
+              <div className="min-w-0 text-right">
                 <p className="text-xs text-muted-foreground">{l.m}</p>
                 <p className="text-xl font-extrabold leading-tight tracking-tight tabular-nums text-case-a">{l.v}</p>
               </div>
