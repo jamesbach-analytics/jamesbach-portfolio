@@ -131,8 +131,8 @@ function Index() {
         <section className="mx-auto max-w-6xl px-6 pb-20 pt-14 md:pt-24">
           <Eyebrow>Performance marketing · Calgary, Alberta</Eyebrow>
           <h1 className="mt-6 max-w-5xl text-5xl font-extrabold leading-[1.02] tracking-[-0.035em] md:text-7xl lg:text-[5.5rem]">
-            I run performance marketing, and build the{" "}
-            <span className="font-serif font-normal italic text-primary">measurement</span> it is judged on.
+            What interests me is where marketing meets{" "}
+            <span className="font-serif font-normal italic text-primary">analytics</span> — and insight turns into action.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             I bring paid media, marketing analytics and customer growth together — connecting campaign decisions
