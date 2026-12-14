@@ -34,6 +34,7 @@
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --color-case-a: var(--case-a);
   --color-case-a-soft: var(--case-a-soft);
+  --color-case-a-pink: var(--case-a-pink);
   --color-case-b: var(--case-b);
   --color-case-b-soft: var(--case-b-soft);
   --color-accent-soft: var(--accent-soft);
@@ -90,8 +91,10 @@
   --primary: oklch(0.47 0.2 268);
   --primary-foreground: oklch(0.99 0 0);
   --accent-soft: oklch(0.96 0.025 268);
-  --case-a: oklch(0.52 0.12 175);
-  --case-a-soft: oklch(0.96 0.03 175);
+  --case-a: oklch(0.47 0.13 320);
+  --case-a-pink: oklch(0.7 0.18 345);
+  --case-a-soft: oklch(0.965 0.025 340);
+  --gradient-bon: linear-gradient(135deg, oklch(0.47 0.13 320), oklch(0.7 0.18 345));
   --case-b: oklch(0.62 0.17 45);
   --case-b-soft: oklch(0.965 0.03 55);
   --secondary: oklch(0.968 0.007 247.896);
@@ -179,4 +182,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee { animation: none; }
+}
+
+@utility bg-gradient-bon {
+  background-image: var(--gradient-bon);
 }

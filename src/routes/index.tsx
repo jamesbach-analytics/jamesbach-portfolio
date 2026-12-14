@@ -166,6 +166,7 @@ function Index() {
           <article className="mt-14 overflow-hidden rounded-3xl bg-case-a-soft">
             <div className="grid gap-10 p-8 md:grid-cols-[1.3fr_1fr] md:p-14">
               <div>
+                <img src={bon.url} alt="BON Loyalty" className="mb-6 h-9 w-auto" />
                 <Tags color="text-case-a" items={["SaaS", "App store optimization", "Six months"]} />
                 <h3 className="mt-5 text-3xl font-bold leading-tight tracking-tight md:text-4xl">
                   Moving BON Loyalty from fifth to second in its category
@@ -322,29 +323,45 @@ function Block({ title, color, children }: { title: string; color: string; child
 function RankVisual() {
   const ranks = [1, 2, 3, 4, 5];
   return (
-    <figure className="self-center rounded-2xl bg-background p-6 md:p-8">
-      <figcaption className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-        Loyalty category rank, Shopify App Store
-      </figcaption>
-      <div className="mt-6 grid grid-cols-2 gap-6">
-        {[{ label: "Before", at: 5 }, { label: "After six months", at: 2 }].map((col) => (
-          <div key={col.label}>
-            <p className="mb-3 text-sm font-semibold">{col.label}</p>
-            <ol className="space-y-2">
-              {ranks.map((r) => {
-                const on = r === col.at;
-                return (
-                  <li key={r} className={`flex items-center gap-3 rounded-full px-3 py-2 text-sm ${on ? "bg-case-a font-semibold text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
-                    <span className="tabular-nums">#{r}</span>
-                    <span className="truncate">{on ? "BON Loyalty" : ""}</span>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        ))}
+    <figure className="self-center overflow-hidden rounded-2xl bg-background shadow-[0_20px_50px_-25px_var(--case-a)]">
+      <div className="bg-gradient-bon px-6 py-5 text-primary-foreground md:px-8">
+        <figcaption className="text-xs font-semibold uppercase tracking-[0.16em] opacity-80">
+          What changed in six months
+        </figcaption>
       </div>
-      <p className="mt-6 font-serif text-3xl italic text-case-a">5th → 2nd</p>
+      <div className="space-y-6 p-6 md:p-8">
+        <div>
+          <p className="text-sm font-semibold">Loyalty category rank, Shopify App Store</p>
+          <div className="mt-3 flex items-center gap-2">
+            {ranks.map((r) => {
+              const before = r === 5;
+              const after = r === 2;
+              return (
+                <span key={r} className={`flex h-10 flex-1 items-center justify-center rounded-full text-sm tabular-nums ${after ? "bg-gradient-bon font-bold text-primary-foreground" : before ? "border-2 border-dashed border-case-a-pink text-case-a" : "bg-muted text-muted-foreground"}`}>
+                  #{r}
+                </span>
+              );
+            })}
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">Dashed: starting position. Filled: six months later.</p>
+        </div>
+        <div className="grid grid-cols-2 gap-3 [&_.text-3xl]:text-2xl sm:[&_.text-3xl]:text-3xl">
+          <div className="rounded-2xl bg-case-a-soft p-4">
+            <p className="text-3xl font-extrabold tracking-tight text-case-a">+25%</p>
+            <p className="mt-1 text-sm font-semibold">Organic traffic</p>
+            <p className="text-xs text-muted-foreground">Over the same six months</p>
+          </div>
+          <div className="rounded-2xl bg-case-a-soft p-4">
+            <p className="whitespace-nowrap text-3xl font-extrabold tracking-tight text-case-a">5th → 2nd</p>
+            <p className="mt-1 text-sm font-semibold">Category position</p>
+            <p className="text-xs text-muted-foreground">Within six months</p>
+          </div>
+          <div className="col-span-2 rounded-2xl bg-case-a-soft p-4">
+            <p className="text-sm font-semibold">Retention improved, churn down</p>
+            <p className="text-xs text-muted-foreground">Over the same period, feeding back into ranking</p>
+          </div>
+        </div>
+      </div>
     </figure>
   );
 }
