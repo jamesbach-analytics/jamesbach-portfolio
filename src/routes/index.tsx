@@ -91,10 +91,10 @@ function ClientMarquee() {
 const platforms = ["Meta Ads", "Google Ads", "Google Analytics 4", "Google Tag Manager", "Looker Studio", "Power BI"];
 
 const employers = [
-  { org: "NestUp Technology", role: "Growth Marketing Lead", industry: "SaaS", place: "Calgary", years: "2025 – present" },
-  { org: "Self-employed", role: "Performance Marketing Consultant", industry: "Client ad accounts", place: "Hanoi", years: "2023 – 2025" },
+  { org: "NestUp Technology", role: "Growth Marketing Lead", industry: "Shopify Apps", place: "Calgary", years: "2025 – present" },
+  { org: "Self-employed", role: "Performance Marketing Consultant", industry: "", place: "Hanoi", years: "2023 – 2025" },
   { org: "XPON Technologies Group", role: "Marketing Analytics Specialist", industry: "Marketing technology", place: "Sydney", years: "2021 – 2023" },
-  { org: "Sunhouse Group", role: "Digital Marketing Specialist", industry: "Consumer goods", place: "Hanoi", years: "2019 – 2021" },
+  { org: "Sunhouse Group", role: "Digital Marketing Specialist", industry: "Home Appliances", place: "Hanoi", years: "2019 – 2021" },
   { org: "Gamuda Land", role: "Marketing Communications Specialist", industry: "Real estate", place: "Hanoi", years: "2017 – 2019" },
 ];
 
@@ -229,7 +229,7 @@ function Index() {
                 {employers.map((e) => (
                   <li key={e.org} className="grid gap-1 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
                     <div className="min-w-0">
-                      <p className="font-semibold">{e.org} <span className="font-normal text-muted-foreground">· {e.industry}</span></p>
+                      <p className="font-semibold">{e.org}{e.industry ? <span className="font-normal text-muted-foreground"> · {e.industry}</span> : null}</p>
                       <p className="text-sm text-muted-foreground">{e.role}, {e.place}</p>
                     </div>
                     <p className="text-sm tabular-nums text-muted-foreground">{e.years}</p>
