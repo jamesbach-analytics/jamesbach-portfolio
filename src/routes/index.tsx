@@ -136,8 +136,7 @@ function Index() {
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             I bring paid media, marketing analytics and customer growth together — connecting campaign decisions
-            to business goals, from reaching new audiences to converting and retaining customers. My experience
-            spans in-house marketing and client work across industries.
+            to business goals, from reaching new audiences to converting and retaining customers.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a href="/james-bach-cv.pdf" download className={`${pill} bg-primary text-primary-foreground hover:bg-primary/90`}>
