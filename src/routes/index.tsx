@@ -86,7 +86,7 @@ function ClientMarquee() {
 }
 
 const employers = [
-  { org: "NestUp Technology", role: "Growth Marketing Lead", industry: "Shopify Apps", place: "Vietnam · Remote from Canada", years: "2025 – present" },
+  { org: "NestUp Technology", role: "Growth Marketing Lead", industry: "Shopify Apps", place: "Vietnam · Remote", years: "2025 – present" },
   { org: "Self-employed", role: "Performance Marketing Consultant", industry: "", place: "Vietnam", years: "2023 – 2025" },
   { org: "XPON Technologies Group", role: "Marketing Analytics Specialist", industry: "Marketing technology", place: "Australia · Remote", years: "2021 – 2023" },
   { org: "Sunhouse Group", role: "Digital Marketing Specialist", industry: "Home Appliances", place: "Vietnam", years: "2019 – 2021" },
