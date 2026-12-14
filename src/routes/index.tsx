@@ -65,7 +65,7 @@ function ClientMarquee() {
     </ul>
   );
   return (
-    <section aria-labelledby="clients-heading" className="mx-auto max-w-6xl px-6 pt-20">
+    <section aria-labelledby="clients-heading" className="mx-auto max-w-6xl px-6 pt-4">
       <div className="flex items-center justify-between gap-4">
         <h2 id="clients-heading" className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Brands I have worked with
@@ -129,7 +129,7 @@ function Index() {
 
       <main id="top">
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-6 pb-16 pt-8 md:pb-20 md:pt-12">
+        <section className="mx-auto max-w-6xl px-6 pb-8 pt-8 md:pb-10 md:pt-12">
           <div className="relative isolate overflow-hidden rounded-[2rem] bg-intro-surface px-6 py-10 sm:px-10 lg:px-12 lg:py-14">
           <div className="relative">
           <div className="relative z-10 min-w-0">
