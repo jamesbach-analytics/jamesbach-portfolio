@@ -125,9 +125,9 @@ function Index() {
             <span className="font-serif font-normal italic text-primary">measurement</span> it is judged on.
           </h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Growth Marketing Lead at NestUp Technology, working across acquisition, activation and retention for
-            BON Loyalty and three other SaaS products. Before that, analytics and paid media for clients in
-            Australia and Vietnam.
+            I bring paid media, marketing analytics and customer growth together — connecting campaign decisions
+            to business goals, from reaching new audiences to converting and retaining customers. My experience
+            spans in-house marketing and client work across industries.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a href="/james-bach-cv.pdf" download className={`${pill} bg-primary text-primary-foreground hover:bg-primary/90`}>
