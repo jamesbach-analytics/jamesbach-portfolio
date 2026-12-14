@@ -119,6 +119,7 @@ function Index() {
           <a href="#capabilities" className="hover:text-foreground">What I do</a>
           <a href="#credentials" className="hover:text-foreground">Credentials</a>
           <a href="#contact" className="hover:text-foreground">Contact</a>
+          <a href={LINKEDIN} target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn</a>
         </nav>
       </header>
 
