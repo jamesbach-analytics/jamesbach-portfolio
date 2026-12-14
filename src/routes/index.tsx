@@ -91,11 +91,11 @@ function ClientMarquee() {
 const platforms = ["Meta Ads", "Google Ads", "Google Analytics 4", "Google Tag Manager", "Looker Studio", "Power BI"];
 
 const employers = [
-  { org: "NestUp Technology", role: "Growth Marketing Lead", industry: "Shopify Apps", place: "Calgary", years: "2025 – present" },
-  { org: "Self-employed", role: "Performance Marketing Consultant", industry: "", place: "Hanoi", years: "2023 – 2025" },
-  { org: "XPON Technologies Group", role: "Marketing Analytics Specialist", industry: "Marketing technology", place: "Sydney", years: "2021 – 2023" },
-  { org: "Sunhouse Group", role: "Digital Marketing Specialist", industry: "Home Appliances", place: "Hanoi", years: "2019 – 2021" },
-  { org: "Gamuda Land", role: "Marketing Communications Specialist", industry: "Real estate", place: "Hanoi", years: "2017 – 2019" },
+  { org: "NestUp Technology", role: "Growth Marketing Lead", industry: "Shopify Apps", place: "Canada", years: "2025 – present" },
+  { org: "Self-employed", role: "Performance Marketing Consultant", industry: "", place: "Vietnam", years: "2023 – 2025" },
+  { org: "XPON Technologies Group", role: "Marketing Analytics Specialist", industry: "Marketing technology", place: "Australia", years: "2021 – 2023" },
+  { org: "Sunhouse Group", role: "Digital Marketing Specialist", industry: "Home Appliances", place: "Vietnam", years: "2019 – 2021" },
+  { org: "Gamuda Land", role: "Marketing Communications Specialist", industry: "Real estate", place: "Vietnam", years: "2017 – 2019" },
 ];
 
 const education = [
