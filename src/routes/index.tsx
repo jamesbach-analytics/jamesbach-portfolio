@@ -352,7 +352,7 @@ function BonResults() {
           <li className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 py-4">
             <p className="min-w-0 text-sm font-semibold">Keyword ranking</p>
             <div className="min-w-0 text-right">
-              <p className="text-xs text-muted-foreground">Key terms in Shopify App Store search</p>
+              <p className="text-xs text-muted-foreground">Shopify App Store</p>
               <p className="text-xl font-extrabold leading-tight tracking-tight tabular-nums text-case-a">#4 → #2</p>
             </div>
           </li>
