@@ -368,7 +368,7 @@ function BonResults() {
         </ul>
 
         <div className="mt-7 rounded-2xl bg-gradient-bon p-5 text-primary-foreground">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] opacity-80">Combined effect</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] opacity-80">Overall result</p>
           <p className="mt-2 text-3xl font-extrabold tracking-tight tabular-nums">+22.2%</p>
           <p className="mt-1 text-sm opacity-80">Monthly recurring revenue</p>
         </div>
