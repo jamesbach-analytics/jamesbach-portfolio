@@ -185,7 +185,7 @@ function Index() {
                   upsell and expansion campaigns, and retention lifecycle campaigns.
                 </Block>
                 <Block title="Result" color="text-case-a">
-                  Key terms moved into the top of Shopify App Store search, with “loyalty” rising from position 4 to position 2.
+                  Key terms now hold rank 1 and 2 in Shopify App Store search, with “loyalty” rising from position 4 to position 2.
                   Listing conversion increased, churn fell, and average revenue per user and active subscribers grew.
                   Together, these improvements supported a 22.2% increase in monthly recurring revenue.
                 </Block>
