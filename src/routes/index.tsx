@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Download, Mail, Linkedin, Pause, Play, Megaphone, Target, MousePointer2, ChartNoAxesCombined, ScanLine, Search, Sprout, Heart, Repeat2, Lightbulb, Activity, SlidersHorizontal, Workflow, ArrowRight } from "lucide-react";
+import { Download, Mail, Linkedin, Pause, Play, Megaphone, Target, MousePointer2, ChartNoAxesCombined, ScanLine, Search, Sprout, Heart, Repeat2, Lightbulb, Activity, SlidersHorizontal, Workflow } from "lucide-react";
 import ofx from "@/assets/clients/ofx.png.asset.json";
 import flightCentre from "@/assets/clients/flight-centre.webp.asset.json";
 import lornaJane from "@/assets/clients/lorna-jane.svg.asset.json";
@@ -185,6 +185,7 @@ function Index() {
                   upsell and expansion campaigns, and retention lifecycle campaigns.
                 </Block>
                 <Block title="Result" color="text-case-a">
+                  Key terms moved into the top of Shopify App Store search, with “loyalty” rising from position 5 to position 2.
                   Listing conversion increased, churn fell, and average revenue per user and active subscribers grew.
                   Together, these improvements supported a 22.2% increase in monthly recurring revenue.
                 </Block>
@@ -346,19 +347,15 @@ function BonResults() {
           Growth marketing results in 2026
         </figcaption>
       </div>
-      <div className="flex items-center justify-between gap-4 border-b px-6 py-5 md:px-8">
-        <p className="text-sm font-semibold">
-          Search position for “loyalty”
-          <span className="mt-0.5 block text-xs font-normal text-muted-foreground">Shopify App Store</span>
-        </p>
-        <p className="flex shrink-0 items-center gap-3 text-2xl font-extrabold tabular-nums">
-          <span className="text-muted-foreground/50">#5</span>
-          <ArrowRight className="h-4 w-4 text-case-a" aria-hidden="true" />
-          <span className="text-case-a">#2</span>
-        </p>
-      </div>
       <div className="p-6 md:p-8">
         <ul className="divide-y border-y">
+          <li className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 py-4">
+            <p className="min-w-0 text-sm font-semibold">Keyword ranking</p>
+            <div className="min-w-0 text-right">
+              <p className="text-xs text-muted-foreground">Key terms in Shopify App Store search</p>
+              <p className="text-xl font-extrabold leading-tight tracking-tight tabular-nums text-case-a">Top 1–2</p>
+            </div>
+          </li>
           {bonLevers.map((l) => (
             <li key={l.a} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-4 py-4">
               <p className="min-w-0 text-sm font-semibold">{l.a}</p>
