@@ -184,7 +184,7 @@ function Index() {
                 <Block title="Approach" color="text-case-a">
                   In the first six months, I sharpened the app-store listing to attract better-fit users and
                   filtered low-fit traffic before it entered the funnel. I ran upsell and expansion campaigns
-                  to move customers beyond the entry tier, and built a retention lifecycle to reduce early
+                  to shift users to higher-value plans, and built a retention lifecycle to reduce early
                   churn and retain paying users.
                 </Block>
                 <Block title="Result" color="text-case-a">
