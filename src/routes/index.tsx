@@ -185,7 +185,7 @@ function Index() {
                   In the first six months, I sharpened the app-store listing to attract better-fit users and
                   filtered low-fit traffic before it entered the funnel. I ran upsell and expansion campaigns
                   to move customers beyond the entry tier, and built a retention lifecycle to reduce early
-                  churn and keep paying users active.
+                  churn and retain paying users.
                 </Block>
                 <Block title="Result" color="text-case-a">
                   Key terms now hold rank 1 and 2 in Shopify App Store search.
