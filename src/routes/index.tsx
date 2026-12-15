@@ -353,7 +353,7 @@ function BonResults() {
             <p className="min-w-0 text-sm font-semibold">Keyword ranking</p>
             <div className="min-w-0 text-right">
               <p className="text-xs text-muted-foreground">Shopify App Store</p>
-              <p className="text-xl font-extrabold leading-tight tracking-tight tabular-nums text-case-a">#4 → #2</p>
+              <p className="text-xl font-extrabold leading-tight tracking-tight tabular-nums text-case-a-positive">#4 → #2</p>
             </div>
           </li>
           {bonLevers.map((l) => (
@@ -361,7 +361,7 @@ function BonResults() {
               <p className="min-w-0 text-sm font-semibold">{l.a}</p>
               <div className="min-w-0 text-right">
                 <p className="text-xs text-muted-foreground">{l.m}</p>
-                <p className="text-xl font-extrabold leading-tight tracking-tight tabular-nums text-case-a">{l.v}</p>
+                <p className="text-xl font-extrabold leading-tight tracking-tight tabular-nums text-case-a-positive">{l.v}</p>
               </div>
             </li>
           ))}
