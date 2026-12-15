@@ -182,8 +182,10 @@ function Index() {
                   existing demand into retained, higher-value revenue.
                 </Block>
                 <Block title="Approach" color="text-case-a">
-                  I worked across four connected areas: app-store listing optimization, traffic quality filtering,
-                  upsell and expansion campaigns, and retention lifecycle campaigns.
+                  In the first six months, I sharpened the app-store listing to attract better-fit users and
+                  filtered low-fit traffic before it entered the funnel. I ran upsell and expansion campaigns
+                  to move customers beyond the entry tier, and built a retention lifecycle to reduce early
+                  churn and keep paying users active.
                 </Block>
                 <Block title="Result" color="text-case-a">
                   Key terms now hold rank 1 and 2 in Shopify App Store search.
