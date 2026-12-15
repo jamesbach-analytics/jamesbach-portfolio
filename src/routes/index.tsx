@@ -177,8 +177,9 @@ function Index() {
                   Growing BON Loyalty through conversion, retention and expansion
                 </h3>
                 <Block title="Challenge" color="text-case-a">
-                  Growth meant looking beyond acquisition volume: improving how app-store visitors converted,
-                  attracting better-fit users and helping existing customers stay and expand.
+                  The product had healthy user growth but a leaky, low-value core: churn was high, few users
+                  converted to paid, and most who did sat on the cheapest plan. The key challenge was turning
+                  existing demand into retained, higher-value revenue.
                 </Block>
                 <Block title="Approach" color="text-case-a">
                   I worked across four connected areas: app-store listing optimization, traffic quality filtering,
