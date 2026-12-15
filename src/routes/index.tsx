@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Download, Mail, Linkedin, Pause, Play, Megaphone, Target, MousePointer2, ChartNoAxesCombined, ScanLine, Search, Sprout, Heart, Repeat2, Lightbulb, Activity, SlidersHorizontal, Workflow } from "lucide-react";
+import { Download, Mail, Linkedin, Phone, Pause, Play, Megaphone, Target, MousePointer2, ChartNoAxesCombined, ScanLine, Search, Sprout, Heart, Repeat2, Lightbulb, Activity, SlidersHorizontal, Workflow } from "lucide-react";
 import ofx from "@/assets/clients/ofx.png.asset.json";
 import flightCentre from "@/assets/clients/flight-centre.webp.asset.json";
 import lornaJane from "@/assets/clients/lorna-jane.svg.asset.json";
@@ -30,6 +30,8 @@ export const Route = createFileRoute("/")({
 
 const EMAIL = "jamesbach.tg@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/jamesbachtg/";
+const PHONE = "+1 368-995-3103";
+const PHONE_HREF = "tel:+13689953103";
 
 const capabilities = [
   { t: "Campaign planning and management", d: "Audience targeting, media budgets and creative testing across paid social, search and display.", icon: Megaphone, detail: Target, accent: MousePointer2, theme: "bg-cap-campaign-soft text-cap-campaign", label: "Plan · Test · Optimize" },
@@ -304,6 +306,9 @@ function Index() {
             <div className="mt-10 flex flex-wrap gap-3">
               <a href={`mailto:${EMAIL}`} className={`${pill} bg-background text-foreground hover:bg-background/90`}>
                 <Mail className="h-4 w-4" /> {EMAIL}
+              </a>
+              <a href={PHONE_HREF} className={`${pill} border border-primary-foreground/30 hover:bg-primary-foreground/10`}>
+                <Phone className="h-4 w-4" /> Call me
               </a>
               <a href={LINKEDIN} target="_blank" rel="noreferrer" className={`${pill} border border-primary-foreground/30 hover:bg-primary-foreground/10`}>
                 <Linkedin className="h-4 w-4" /> LinkedIn

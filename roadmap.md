@@ -7,4 +7,4 @@
 - [x] Use sans-serif throughout, including the name logo; match analytics to into action.
 - [x] Replace labeled illustration cards with faint symbolic background behind the opening text.
 - [x] Remove the opening “Performance marketing · Calgary, Alberta” line.
-- [x] Review the whole page for color and typography harmony.
+- [x] Review the whole page for color and typography harmony.- [x] Add a "Call me" button to the contact panel at the foot of the page.
