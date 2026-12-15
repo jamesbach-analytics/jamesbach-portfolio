@@ -185,7 +185,7 @@ function Index() {
                   upsell and expansion campaigns, and retention lifecycle campaigns.
                 </Block>
                 <Block title="Result" color="text-case-a">
-                  Key terms moved into the top of Shopify App Store search, with “loyalty” rising from position 5 to position 2.
+                  Key terms moved into the top of Shopify App Store search, with “loyalty” rising from position 4 to position 2.
                   Listing conversion increased, churn fell, and average revenue per user and active subscribers grew.
                   Together, these improvements supported a 22.2% increase in monthly recurring revenue.
                 </Block>
@@ -353,7 +353,7 @@ function BonResults() {
             <p className="min-w-0 text-sm font-semibold">Keyword ranking</p>
             <div className="min-w-0 text-right">
               <p className="text-xs text-muted-foreground">Key terms in Shopify App Store search</p>
-              <p className="text-xl font-extrabold leading-tight tracking-tight tabular-nums text-case-a">Top 1–2</p>
+              <p className="text-xl font-extrabold leading-tight tracking-tight tabular-nums text-case-a">#4 → #2</p>
             </div>
           </li>
           {bonLevers.map((l) => (
