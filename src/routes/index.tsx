@@ -97,7 +97,7 @@ const employers = [
 ];
 
 const education = [
-  { s: "University of Lethbridge, Dhillon School of Business", d: "MSc, Business Analytics", y: "2025 – 2026", logo: lethbridgeLogo.url, logoStyle: "bg-foreground" },
+  { s: "University of Lethbridge, Dhillon School of Business", d: "MSc, Information Systems (Business Analytics)", y: "2025 – 2026", logo: lethbridgeLogo.url, logoStyle: "bg-foreground" },
   { s: "University of Greenwich", d: "Bachelor's, Marketing Management", y: "2013 – 2017", logo: greenwichLogo.url, logoStyle: "bg-background border" },
 ];
 
