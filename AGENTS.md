@@ -36,3 +36,4 @@ use the editor.
 - Render platform brand SVGs as isolated images with original fills and gradients. Why: preserves brand colors and prevents SVG gradient ID collisions.
 - Keep opening artwork decorative, high-priority and dimensioned, with headline text separate from the image. Why: preserves readable copy and avoids layout shifts.
 - Keep uploaded self-contained analytics HTML reports as source-controlled documents under public/analytics and link to them in a new tab. Why: preserves the supplied report and its charts without embedding its scripts in the portfolio.
+- Initialize GA4 once through the public Google Analytics connector variable and gate loading through src/lib/consent.ts; do not manually send route-change page views. Why: keeps project secrets private, respects analytics choices and avoids duplicate GA4 enhanced-measurement page views.

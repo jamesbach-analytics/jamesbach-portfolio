@@ -1,4 +1,5 @@
 # Current tasks
+- [ ] Connect GA4 and verify consent-aware tracking initialization.
 - [x] Add an Analytics projects section and verify the supplied retail forecasting report opens in a new tab.
 - [x] Add official university logos to Education.
 - [x] Remove the repeated name and CV link beneath Contact.
