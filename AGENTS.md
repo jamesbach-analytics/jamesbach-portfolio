@@ -35,3 +35,4 @@ use the editor.
 - Keep platform icons and category membership in src/platform-icons.ts. Why: tool logos and grouping share a single source of truth.
 - Render platform brand SVGs as isolated images with original fills and gradients. Why: preserves brand colors and prevents SVG gradient ID collisions.
 - Keep opening artwork decorative, high-priority and dimensioned, with headline text separate from the image. Why: preserves readable copy and avoids layout shifts.
+- Keep uploaded self-contained analytics HTML reports as source-controlled documents under public/analytics and link to them in a new tab. Why: preserves the supplied report and its charts without embedding its scripts in the portfolio.

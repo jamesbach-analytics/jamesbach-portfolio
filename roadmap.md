@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Add an Analytics projects section and verify the supplied retail forecasting report opens in a new tab.
 - [x] Add official university logos to Education.
 - [x] Remove the repeated name and CV link beneath Contact.
 - [x] Review alternatives to “Selected work” for the BON case study section.

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Download, Mail, Linkedin, Phone, Pause, Play, Megaphone, Target, MousePointer2, ChartNoAxesCombined, ScanLine, Search, Sprout, Heart, Repeat2, Lightbulb, Activity, SlidersHorizontal, Workflow } from "lucide-react";
+import { Download, Mail, Linkedin, Phone, Pause, Play, Megaphone, Target, MousePointer2, ChartNoAxesCombined, ScanLine, Search, Sprout, Heart, Repeat2, Lightbulb, Activity, SlidersHorizontal, Workflow, ArrowUpRight } from "lucide-react";
 import ofx from "@/assets/clients/ofx.png.asset.json";
 import flightCentre from "@/assets/clients/flight-centre.webp.asset.json";
 import lornaJane from "@/assets/clients/lorna-jane.svg.asset.json";
@@ -122,6 +122,7 @@ function Index() {
         </a>
         <nav className="hidden gap-6 text-sm text-muted-foreground md:flex">
           <a href="#work" className="hover:text-foreground">Work</a>
+          <a href="#analytics-projects" className="hover:text-foreground">Analytics projects</a>
           <a href="#capabilities" className="hover:text-foreground">What I do</a>
           <a href="#credentials" className="hover:text-foreground">Credentials</a>
           <a href="#contact" className="hover:text-foreground">Contact</a>
@@ -198,6 +199,38 @@ function Index() {
               <BonResults />
             </div>
           </article>
+        </section>
+
+        <section id="analytics-projects" aria-labelledby="analytics-heading" className="border-t scroll-mt-8">
+          <div className="mx-auto max-w-6xl px-6 py-24">
+            <Eyebrow>Analytics projects</Eyebrow>
+            <h2 id="analytics-heading" className="mt-4 max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">From data to business decisions</h2>
+            <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">Independent projects exploring business problems through data analysis, forecasting and practical recommendations.</p>
+            <article className="mt-12 overflow-hidden rounded-3xl border bg-cap-insight-soft">
+              <div className="grid gap-10 p-8 md:grid-cols-[1.3fr_1fr] md:p-12">
+                <div>
+                  <Tags color="text-cap-insight" items={["Retail", "Demand forecasting", "2026"]} />
+                  <h3 className="mt-5 text-3xl font-bold leading-tight tracking-tight md:text-4xl">Retail Demand Forecasting &amp; Inventory Optimization</h3>
+                  <p className="mt-5 leading-relaxed text-foreground/80">An analysis of public Corporación Favorita sales data to understand weekend stock shortages, forecast demand and compare inventory policies. The report connects data-quality checks and demand patterns to recommendations for replenishment and promotions.</p>
+                  <p className="mt-4 text-sm text-muted-foreground">Independent portfolio project using public Kaggle data; not commissioned by Corporación Favorita.</p>
+                  <a href="/analytics/retail-demand-forecasting.html" target="_blank" rel="noopener noreferrer" className={`${pill} mt-7 bg-primary text-primary-foreground hover:bg-primary/90`}>
+                    View project report <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+                <div className="self-center rounded-2xl border bg-background p-7">
+                  <ChartNoAxesCombined className="h-10 w-10 text-cap-insight" strokeWidth={1.5} aria-hidden="true" />
+                  <h4 className="mt-5 text-lg font-bold">Inside the analysis</h4>
+                  <ol className="mt-4 divide-y text-sm">
+                    {["Understand the stock problem", "Find the root causes", "Forecast demand", "Compare inventory policies"].map((step, i) => (
+                      <li key={step} className="flex gap-3 py-3"><span className="font-semibold tabular-nums text-cap-insight">0{i + 1}</span><span>{step}</span></li>
+                    ))}
+                  </ol>
+                  <p className="mt-5 border-t pt-5 text-sm leading-relaxed text-muted-foreground">Python · pandas · NumPy · LightGBM · matplotlib · Jupyter</p>
+                </div>
+              </div>
+            </article>
+          </div>
         </section>
 
         {/* Capabilities */}

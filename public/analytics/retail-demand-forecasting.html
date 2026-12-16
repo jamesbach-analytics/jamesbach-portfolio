@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail demand forecasting</title>
+<meta name="author" content="James Bach">
+<meta name="claude:search" content="A consulting-style data story dashboard on grocery retail demand, made as an independent portfolio project by James Bach. It walks from what is happening to where the problem is, its causes, a 16-day demand forecast and four business recommendations with KPIs and a 90-day roadmap. White report layout with dark bar charts and one yellow key-figure panel; also known as a retail analytics case study or demand forecasting portfolio project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#4b5563,#a7b0bb);--line:light-dark(#e3e7eb,#262d35);--mute:light-dark(#c9d0d7,#3b4550);--hi:light-dark(#101418,#eef1f4);--panel:light-dark(#f4f6f8,#171c22);--yel:#ffd84a;--yink:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.01em;max-width:22ch}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.1;font-weight:800;margin:0 0 10px;max-width:30ch}
+h3{font-size:17px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--soft)}
+.small{font-size:13px;color:var(--soft)}
+.top{border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.key{background:var(--yel);color:var(--yink);padding:24px;border-radius:6px}
+.key b{display:block;font-size:clamp(52px,7vw,84px);line-height:1;font-weight:800}
+.key p{color:var(--yink);margin:8px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.figs div{border-top:2px solid var(--ink);padding-top:8px}
+.figs b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.figs span{font-size:13px;color:var(--soft)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:22px}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--mute);padding-block:4px}
+.chart h3{margin-bottom:2px}
+.cols{display:flex;align-items:flex-end;gap:6px;height:220px;border-bottom:1px solid var(--soft);margin-top:14px}
+.cols .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.cols .c i{display:block;width:100%;background:var(--mute);border-radius:3px 3px 0 0}
+.cols .c.on i{background:var(--hi)}
+.cols .c em{font-style:normal;font-size:13px;font-weight:700;margin-bottom:4px}
+.xl{display:flex;gap:6px;font-size:13px;color:var(--soft);margin-top:6px}
+.xl span{flex:1;text-align:center}
+.thin{gap:2px;height:160px}
+.thin .c i{border-radius:2px 2px 0 0}
+.rows{display:grid;gap:8px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(90px,9.5em) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.row .t{display:flex;align-items:center;gap:8px}
+.row .t i{height:20px;background:var(--mute);border-radius:0 3px 3px 0}
+.row.on .t i{background:var(--hi)}
+.row .t span{font-weight:700;white-space:nowrap}
+.pair .t{flex-direction:column;align-items:stretch;gap:3px}
+.pair .t div{display:flex;align-items:center;gap:8px}
+.pair .t i{height:12px}
+.pair .t .est i{background:var(--hi)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.sec{border-top:1px solid var(--line)}
+.act{font-weight:700;background:var(--panel);border-radius:6px;padding:12px 14px;margin-top:16px;max-width:none}
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.rec{background:var(--panel);border-radius:6px;padding:20px}
+.rec h3{font-size:19px}
+.rec dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 10px;margin:12px 0 0;font-size:14px}
+.rec dt{color:var(--soft)}.rec dd{margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.steps div{border-top:4px solid var(--ink);padding-top:10px}
+.steps b{font-size:20px}
+ul{margin:6px 0 0;padding-left:20px}li{margin-bottom:4px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--soft);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media(max-width:820px){.hero,.grid2,.recs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.figs{grid-template-columns:minmax(0,1fr)}.xl{font-size:11px}}
+.exec{background:var(--panel)}
+.exec .kf{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;align-items:stretch}
+.exec .kf>div:not(.key){border-top:2px solid var(--ink);padding-top:8px}
+.exec .kf b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+.exec .kf span{font-size:14px;color:var(--soft)}
+.exec .kf .key{padding:16px 20px}.exec .kf .key b{font-size:clamp(44px,5vw,60px)}.exec .kf .key p{font-size:14px}
+.exec h1{max-width:none}.exec .lede{max-width:80ch}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+.flow a{background:var(--bg);color:var(--ink);text-decoration:none;border-radius:6px;padding:12px 14px;font-weight:700;font-size:15px;min-height:44px}
+.flow a b{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);text-align:center;line-height:24px;font-size:13px;margin-right:8px}
+.flow a:hover{outline:2px solid var(--ink)}
+@media(max-width:980px){.exec .kf{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.exec .kf,.flow{grid-template-columns:minmax(0,1fr)}}
+.grid3{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:980px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px}
+.tools span{background:var(--bg);border:1px solid var(--mute);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.tools .tl{background:none;border:0;padding:0 4px 0 0;font-weight:700}
+.kl{font-size:19px;margin:14px 0 0;max-width:80ch}
+.by{font-size:15px;margin:0 0 4px}
+footer{border-top:1px solid var(--line)}footer p{font-size:14px;color:var(--soft);max-width:none}
+.exec .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:28px}
+.exec h3{font-size:15px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.exec p,.exec li{font-size:15px}
+.exec ul{padding-left:18px}
+@media(max-width:980px){.exec .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.exec .g{grid-template-columns:minmax(0,1fr)}}
+.line{width:100%;height:300px;display:block;margin-top:12px}
+.line text{font:13px Manrope,system-ui,sans-serif;fill:var(--soft)}
+.tbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:13px;color:var(--soft);font-weight:500}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}.tbl th.n{text-align:right}
+.sn{font-size:13px;color:var(--soft);font-weight:700;margin:0 0 6px}
+.div .row .t{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.div .neg{display:flex;justify-content:flex-end;align-items:center;gap:6px;border-right:1px solid var(--soft)}
+.div .pos{display:flex;align-items:center;gap:6px}
+.div i{height:20px;background:var(--mute)}.div .on i{background:var(--hi)}
+.div .neg i{border-radius:3px 0 0 3px}.div .pos i{border-radius:0 3px 3px 0}
+.div .neg span,.div .pos span{font-weight:700;font-size:14px;white-space:nowrap}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.cmp div{background:var(--panel);border-radius:6px;padding:16px}
+.cmp b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.cmp span{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.cmp{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band top exec"><div class="wrap">
+<p class="by"><b>James Bach</b> · Independent data analytics portfolio project · December 2026</p>
+<h1>Retail Demand Forecasting &amp; Inventory Optimization</h1>
+<p class="lede">A case study of Corporación Favorita, a 54-store grocery chain in Ecuador. Using 3.0M daily sales records, I look at what is going wrong with stock, why, what demand will look like next, and how to fix it.</p>
+<p class="kl"><b>Key finding:</b> sales are growing, but stores run short every weekend because stock is set as if every day were average.</p>
+<div class="kf">
+<div class="key"><b id="sunShort"></b><p>of Sundays run short under the current flat stock rule, vs. 5% of Thursdays</p></div>
+<div><b>14%</b><span>of store × family lines make 80% of units</span></div>
+<div><b>13.9%</b><span>forecast error, vs. 20.8% for the current rule</span></div>
+<div><b>−38%</b><span>units short when stock follows the forecast, same inventory</span></div>
+</div>
+<div class="g">
+<div><h3>Context</h3>
+<p><b>Business question:</b> how much should each store stock of each product family, each day, to cut stockouts without tying up cash in excess inventory?</p>
+<p><b>Data:</b> public Kaggle data, Jan 2013 to Aug 2017, with promotions, holidays and store details. Analysis uses Jun 2015 onward after a data-quality review. I approached it as an outside consultant would.</p></div>
+<div><h3>Problem and causes</h3><ul>
+<li>Sales grew about 10% year over year in 2017, but stock is set to a flat 28-day average.</li>
+<li>That rule runs short on 63% of Sundays; 68% of shortfall units fall on weekends.</li>
+<li>Causes: weekend (+19% to +29%), payday (+15%) and December (+18%) peaks, promotions spent on staples that barely respond, and a 22-month gap in produce data.</li></ul></div>
+<div><h3>Forecast</h3><ul>
+<li>About 12.5M units over Aug 16 to 31, 2017, with Sundays 49% above Thursdays.</li>
+<li>The model's error is a third lower than the current rule.</li></ul></div>
+<div><h3>Solution</h3><ul>
+<li>Replenish from the weekday forecast, piloting in the 9 type A stores.</li>
+<li>Focus planning on the 234 lines that make 80% of units.</li>
+<li>Shift promo budget from staples to lines that respond 2× to 4×.</li>
+<li>Monitor data quality and forecast error weekly.</li></ul></div>
+</div>
+<nav class="flow"><a href="#problem"><b>1</b> Understand the problem</a><a href="#cause"><b>2</b> Find the root causes</a><a href="#forecast"><b>3</b> Forecast demand</a><a href="#act"><b>4</b> Solve it</a></nav>
+</div></header>
+
+<section class="band sec" id="problem"><div class="wrap">
+<p class="sn">1 · Understand the problem</p>
+<h2>Demand keeps growing, and the stock gap opens on weekends, in the core lines and the biggest stores</h2>
+<div class="chart" style="margin-top:16px"><h3>What's going on: average daily units sold, by month (thousands)</h3>
+<p class="small">All stores. Every December peaks; Jan to Jul 2017 ran about 10% above the same months of 2016.</p>
+<div class="cols thin" id="trend"></div><div class="xl" id="trendx"></div></div>
+<h3 style="margin-top:30px">Where it hurts</h3>
+<div class="grid2" style="margin-top:16px">
+<div class="chart"><h3>Share of days a flat stock level runs short</h3><p class="small">Top 5 families, every store. Flat rule = trailing 28-day average + 15% buffer.</p><div class="cols" id="short"></div><div class="xl" id="shortx"></div>
+<p class="small" style="margin-top:10px"><b id="wkUnder"></b> of all shortfall units fall on Saturday and Sunday, while <b id="midOver"></b> of the excess stock builds up Tuesday to Thursday.</p></div>
+<div>
+<div class="chart"><h3>Five families make 80% of units</h3><div class="rows" id="fam"></div></div>
+<div class="chart" style="margin-top:22px"><h3>Type A stores swing hardest on weekends</h3><p class="small">Weekend daily units vs. Tue to Thu, by store type (number of stores)</p><div class="rows" id="swing"></div></div>
+</div>
+</div>
+<p class="act">The problem is concentrated: 234 of 1,725 store × family lines make 80% of units, and the 9 type A stores sell 1.85× the average store with a 60% weekend jump.</p>
+</div></section>
+
+<section class="band sec" id="cause"><div class="wrap">
+<p class="sn">2 · Find the root causes</p>
+<h2>Predictable demand cycles meet a stock rule that ignores them</h2>
+<p>Every driver below repeats on a known calendar. The flat rule averages them away, so it is too low on peaks and too high on troughs.</p>
+<div class="grid2" style="margin-top:16px">
+<div class="chart"><h3>How much each driver moves daily units</h3><p class="small">Change vs. an average day, Jun 2015 to Aug 2017</p><div class="rows div" id="drivers"></div></div>
+<div class="chart"><h3>Promotions doubled, but staples barely respond</h3>
+<p class="small">Promo share of store × family days: <b id="p15"></b> in 2015 → <b id="p17"></b> in 2017. Lift = units on promo days vs. other days.</p>
+<div class="legend"><span><i style="background:var(--mute)"></i>Raw comparison</span><span><i style="background:var(--hi)"></i>Within same store, family and month</span></div>
+<div class="rows pair" id="lift"></div></div>
+</div>
+<div class="grid2" style="margin-top:26px">
+<div class="chart"><h3>A data gap hides fresh produce for 22 months</h3><p class="small">PRODUCE monthly units, all stores (millions). Near-zero months in yellow; Aug 2017 is partial.</p><div class="cols thin" id="prod"></div><div class="xl" id="prodx"></div></div>
+<div><h3>Root causes</h3><ul>
+<li><b>Calendar-blind replenishment.</b> Weekend (+19% to +29%), payday (+15%) and December (+18%) peaks are absorbed into one average.</li>
+<li><b>Promotions spent where they don't move volume.</b> Staples respond about 1.1×, so promos add cost without adding much demand to plan for.</li>
+<li><b>Unreliable history.</b> Produce went unrecorded for 22 months, so any rule built on long averages was learning false zeros.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band sec" id="forecast"><div class="wrap">
+<p class="sn">3 · Forecast demand</p>
+<h2>Next 16 days: about 12.5M units, with Sunday peaks 49% above Thursdays</h2>
+<p>A LightGBM model forecasts every store × family line 16 days ahead from weekday, payday, holidays, planned promotions and recent sales. Tested on the last 16 days of known data, it tracked the daily total within 3.7% on average.</p>
+<div class="chart"><h3>Daily units, all stores (thousands)</h3>
+<div class="legend"><span><i style="background:var(--mute)"></i>Actual</span><span><i style="background:var(--hi)"></i>Model in backtest</span><span><i style="background:var(--yel)"></i>Forecast, Aug 16 to 31, with ±9% range</span></div>
+<svg class="line" id="fc" role="img" aria-label="Actual daily units since mid-June 2017, model backtest from July 31 to August 15, and forecast to August 31"></svg></div>
+<div class="grid2" style="margin-top:18px">
+<div><h3>Forecast accuracy, 16-day backtest</h3><table class="tbl"><thead><tr><th>Method</th><th class="n">Error (WAPE)</th></tr></thead><tbody id="acc"></tbody></table>
+<p class="small" style="margin-top:8px">WAPE = total absolute error ÷ total units, across all 1,725 lines. Lower is better.</p></div>
+<div><h3>Next 16 days vs. last 16 days, top families</h3><table class="tbl"><thead><tr><th>Family</th><th class="n">Forecast error</th><th class="n">Change</th></tr></thead><tbody id="famfc"></tbody></table>
+<p class="small" style="margin-top:8px">The dip is expected: the last 16 days included the month-start payday peak.</p></div>
+</div>
+</div></section>
+
+<section class="band sec" id="act"><div class="wrap">
+<p class="sn">4 · Solve it</p>
+<h2>Stock to the forecast, focus on the core, and fix the promo mix</h2>
+<p>Replaying the backtest with stock set to forecast + 15% instead of the 28-day average + 15%, using the same inventory:</p>
+<div class="cmp">
+<div><b>−38%</b><span>units short (709k → 440k)</span></div>
+<div><b>39% → 23%</b><span>of weekend store × family days running short</span></div>
+<div><b>−13%</b><span>excess units, with 0.7% less stock overall</span></div>
+</div>
+<div class="recs" id="reclist"></div>
+<h3 style="margin-top:34px">90-day roadmap</h3>
+<div class="steps" id="road"></div>
+</div></section>
+
+<section class="band sec" id="method"><div class="wrap grid3">
+<div><h3>Method and tools</h3><div class="scroll"><table class="tbl stack"><thead><tr><th>Step</th><th>Tools</th><th>Techniques</th></tr></thead><tbody>
+<tr><td>Data quality</td><td>Python, pandas, Jupyter</td><td>Null, duplicate and gap checks; structural-zero detection</td></tr>
+<tr><td>Exploration</td><td>pandas, matplotlib</td><td>Seasonality indexes, Pareto (80/20), within-group promo lift, spurious-correlation test</td></tr>
+<tr><td>Forecasting</td><td>LightGBM, NumPy</td><td>Gradient boosting on 1,725 series, lag features, 16-day backtest, WAPE</td></tr>
+<tr><td>Inventory</td><td>pandas</td><td>Stock-policy simulation: shortfall and excess units</td></tr>
+<tr><td>Storytelling</td><td>HTML, CSS, JavaScript</td><td>Executive summary, annotated charts, recommendations with KPIs</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:22px">Data and model details</h3><ul>
+<li>Data: Kaggle "Store Sales: Time Series Forecasting" (Corporación Favorita), 3.0M daily rows; future promotions from its test file.</li>
+<li>Cleaned to Jun 2015 onward: dropped days before each store opened, 57 lines that never sold, and closure days.</li>
+<li>Model: one LightGBM model on log units, features = store, family, weekday, day of month, payday, national holidays, promotions, sales lags 16 to 42 days. Trained to Jul 30, 2017, tested Jul 31 to Aug 15, then retrained to forecast Aug 16 to 31.</li>
+<li>Shortfall: units sold above the stock level for that store, family and day.</li>
+</ul></div>
+<div><h3>Caveats</h3><ul>
+<li>Sales are recorded sales, not true demand: real stockouts hide demand, so weekend shortfalls are likely understated.</li>
+<li>No cost, margin or inventory data, so dollar savings are not estimated.</li>
+<li>One 16-day backtest window; a rolling backtest over several months would firm up the gains.</li>
+<li>Promo lift within store and month can't rule out every confounder; an A/B test is the proper check.</li>
+</ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><b style="color:var(--ink)">Analysis, forecasting model and dashboard by James Bach.</b> Independent portfolio project built with Python (pandas, NumPy, LightGBM, matplotlib) in Jupyter, and HTML/CSS/JavaScript. Not affiliated with or commissioned by Corporación Favorita; data is the public Kaggle "Store Sales: Time Series Forecasting" dataset.</p>
+</div></footer>
+
+<script>
+{
+const R={"produce_monthly": [["2013-01", 0.0], ["2013-02", 0.0], ["2013-03", 0.0], ["2013-04", 0.01], ["2013-05", 0.01], ["2013-06", 0.01], ["2013-07", 0.01], ["2013-08", 0.01], ["2013-09", 0.01], ["2013-10", 0.01], ["2013-11", 0.01], ["2013-12", 0.01], ["2014-01", 3.24], ["2014-02", 0.01], ["2014-03", 3.35], ["2014-04", 0.01], ["2014-05", 0.01], ["2014-06", 0.01], ["2014-07", 3.22], ["2014-08", 0.01], ["2014-09", 3.39], ["2014-10", 3.38], ["2014-11", 3.35], ["2014-12", 3.55], ["2015-01", 0.01], ["2015-02", 0.01], ["2015-03", 0.01], ["2015-04", 0.01], ["2015-05", 0.01], ["2015-06", 3.52], ["2015-07", 3.58], ["2015-08", 3.56], ["2015-09", 3.6], ["2015-10", 3.62], ["2015-11", 3.62], ["2015-12", 4.05], ["2016-01", 3.98], ["2016-02", 3.59], ["2016-03", 3.79], ["2016-04", 3.62], ["2016-05", 3.83], ["2016-06", 3.56], ["2016-07", 3.61], ["2016-08", 3.49], ["2016-09", 3.43], ["2016-10", 3.67], ["2016-11", 3.61], ["2016-12", 4.08], ["2017-01", 4.06], ["2017-02", 3.57], ["2017-03", 4.01], ["2017-04", 3.76], ["2017-05", 4.12], ["2017-06", 3.89], ["2017-07", 4.01], ["2017-08", 1.86]], "clean_rows": 1358799, "clean_range": ["2015-06-01", "2017-08-15"], "monthly_total": [["2015-06", 721], ["2015-07", 716], ["2015-08", 741], ["2015-09", 775], ["2015-10", 770], ["2015-11", 760], ["2015-12", 908], ["2016-01", 799], ["2016-02", 757], ["2016-03", 746], ["2016-04", 865], ["2016-05", 799], ["2016-06", 740], ["2016-07", 757], ["2016-08", 724], ["2016-09", 747], ["2016-10", 775], ["2016-11", 821], ["2016-12", 988], ["2017-01", 877], ["2017-02", 830], ["2017-03", 861], ["2017-04", 863], ["2017-05", 868], ["2017-06", 856], ["2017-07", 871], ["2017-08", 829]], "dow": [0.963, 0.901, 0.945, 0.793, 0.923, 1.193, 1.288], "sun_vs_thu": 1.62, "dom": [1.184, 1.166, 1.127, 1.111, 1.068, 1.043, 1.004, 0.955, 0.963, 0.945, 0.961, 0.961, 0.951, 0.924, 0.967, 0.997, 0.996, 1.008, 0.982, 1.014, 1.006, 0.981, 0.994, 0.964, 0.921, 0.937, 0.924, 0.94, 0.952, 1.009, 1.07], "month": [1.04, 0.984, 0.998, 1.073, 1.035, 0.959, 0.97, 0.933, 0.945, 0.959, 0.982, 1.177], "n_series": 1725, "series_80": 234, "pct_series_80": 0.136, "fam_share": [["GROCERY I", 0.294], ["BEVERAGES", 0.219], ["PRODUCE", 0.153], ["CLEANING", 0.079], ["DAIRY", 0.058], ["BREAD/BAKERY", 0.035], ["POULTRY", 0.026], ["MEATS", 0.024]], "top5_share": 0.803, "short_by_dow": [0.142, 0.191, 0.191, 0.05, 0.083, 0.48, 0.629], "short_all": 0.252, "under_share_weekend": 0.675, "over_share_midweek": 0.583, "promo_lift": [["SCHOOL AND OFFICE SUPPLIES", 4.19, 26.2], ["HOME APPLIANCES", 3.0, 3.6], ["BABY CARE", 2.27, 6.0], ["HARDWARE", 2.03, 2.0], ["LIQUOR,WINE,BEER", 1.64, 1.5], ["PRODUCE", 1.22, 1.2], ["GROCERY I", 1.11, 1.9], ["BEVERAGES", 1.1, 1.7]], "promo_share_by_year": {"2015": 0.245, "2016": 0.369, "2017": 0.472}, "store_types": [["A", 9, 0.323, 1.85], ["B", 8, 0.14, 0.91], ["C", 15, 0.148, 0.51], ["D", 18, 0.327, 0.94], ["E", 4, 0.062, 0.8]], "weekend_swing_by_type": {"A": 0.596, "B": 0.432, "C": 0.28, "D": 0.288, "E": 0.336}}, F={"wape_lgb": 0.139, "wape_naive": 0.207, "wape_flat": 0.208, "short_flat": 0.269, "under_flat": 708969.4178037236, "over_flat": 2912628.678081154, "short_wkend_flat": 0.39, "short_fcst": 0.281, "under_fcst": 439574.6943967552, "over_fcst": 2540799.497289885, "short_wkend_fcst": 0.233, "under_cut": 0.38, "over_cut": 0.128, "inv_flat": 15522839.04192543, "inv_fcst": 15420404.58454113, "backtest": [["2017-07-31", 886, 827, 817], ["2017-08-01", 989, 939, 714], ["2017-08-02", 965, 909, 741], ["2017-08-03", 728, 733, 660], ["2017-08-04", 828, 839, 835], ["2017-08-05", 966, 1033, 1032], ["2017-08-06", 1050, 1113, 1124], ["2017-08-07", 797, 796, 817], ["2017-08-08", 718, 720, 714], ["2017-08-09", 734, 744, 741], ["2017-08-10", 651, 634, 660], ["2017-08-11", 826, 821, 835], ["2017-08-12", 793, 860, 1032], ["2017-08-13", 866, 941, 1124], ["2017-08-14", 761, 762, 817], ["2017-08-15", 763, 738, 714]], "bt_daily_ape": 0.037, "wape_top5": {"GROCERY I": 0.113, "BEVERAGES": 0.154, "PRODUCE": 0.104, "CLEANING": 0.204, "DAIRY": 0.108}, "importance": [["Recent sales level", 0.972], ["Day of week", 0.002], ["Promotion", 0.005], ["Store & product", 0.009], ["Payday & day of month", 0.006], ["Season & holidays", 0.005]], "promo_incr_share": 0.285, "history": [["2017-06-15", 660], ["2017-06-16", 835], ["2017-06-17", 1096], ["2017-06-18", 965], ["2017-06-19", 791], ["2017-06-20", 787], ["2017-06-21", 766], ["2017-06-22", 610], ["2017-06-23", 761], ["2017-06-24", 963], ["2017-06-25", 1093], ["2017-06-26", 755], ["2017-06-27", 682], ["2017-06-28", 732], ["2017-06-29", 631], ["2017-06-30", 802], ["2017-07-01", 1208], ["2017-07-02", 1296], ["2017-07-03", 925], ["2017-07-04", 832], ["2017-07-05", 844], ["2017-07-06", 700], ["2017-07-07", 806], ["2017-07-08", 998], ["2017-07-09", 1101], ["2017-07-10", 804], ["2017-07-11", 731], ["2017-07-12", 749], ["2017-07-13", 630], ["2017-07-14", 765], ["2017-07-15", 969], ["2017-07-16", 1101], ["2017-07-17", 818], ["2017-07-18", 730], ["2017-07-19", 768], ["2017-07-20", 688], ["2017-07-21", 782], ["2017-07-22", 933], ["2017-07-23", 1024], ["2017-07-24", 817], ["2017-07-25", 714], ["2017-07-26", 741], ["2017-07-27", 660], ["2017-07-28", 835], ["2017-07-29", 1032], ["2017-07-30", 1124], ["2017-07-31", 886], ["2017-08-01", 989], ["2017-08-02", 965], ["2017-08-03", 728], ["2017-08-04", 828], ["2017-08-05", 966], ["2017-08-06", 1050], ["2017-08-07", 797], ["2017-08-08", 718], ["2017-08-09", 734], ["2017-08-10", 651], ["2017-08-11", 826], ["2017-08-12", 793], ["2017-08-13", 866], ["2017-08-14", 761], ["2017-08-15", 763]], "future": [["2017-08-16", 825], ["2017-08-17", 668], ["2017-08-18", 767], ["2017-08-19", 915], ["2017-08-20", 998], ["2017-08-21", 789], ["2017-08-22", 717], ["2017-08-23", 747], ["2017-08-24", 630], ["2017-08-25", 738], ["2017-08-26", 881], ["2017-08-27", 961], ["2017-08-28", 738], ["2017-08-29", 697], ["2017-08-30", 746], ["2017-08-31", 679]], "future_total": 12.5, "last16_total": 13.32, "fam_change": [["GROCERY I", -0.08], ["BEVERAGES", -0.046], ["PRODUCE", -0.035], ["CLEANING", -0.061], ["DAIRY", -0.051]], "future_sun_vs_thu": 1.49};
+const pct=v=>Math.round(v*100)+'%';
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const $=id=>document.getElementById(id);
+const cols=(id,vals,{on=()=>false,lab=v=>v,max,min=0}={})=>{
+  const mx=max??Math.max(...vals);
+  $(id).innerHTML=vals.map((v,i)=>`<div class="c${on(i,v)?' on':''}">${lab(v)!==''?`<em>${lab(v)}</em>`:''}<i style="height:${Math.max(1,(v-min)/(mx-min)*86)}%"></i></div>`).join('');
+};
+const xl=(id,labs)=>$(id).innerHTML=labs.map(l=>`<span>${l}</span>`).join('');
+const set=(id,t)=>$(id).textContent=t;
+set('sunShort',pct(R.short_by_dow[6]));set('wkUnder',pct(R.under_share_weekend));set('midOver',pct(R.over_share_midweek));
+set('p15',pct(R.promo_share_by_year['2015']));set('p17',pct(R.promo_share_by_year['2017']));
+
+cols('trend',R.monthly_total.map(d=>d[1]),{on:(i,v)=>R.monthly_total[i][0].endsWith('-12'),lab:()=>'',min:500});
+xl('trendx',R.monthly_total.map(d=>d[0].endsWith('-01')?d[0].slice(0,4):''));
+cols('short',R.short_by_dow,{on:i=>i>=5,lab:pct,max:0.7});xl('shortx',days);
+cols('prod',R.produce_monthly.map(d=>d[1]),{lab:()=>''});
+xl('prodx',R.produce_monthly.map(d=>d[0].endsWith('-01')?d[0].slice(0,4):''));
+document.querySelectorAll('#prod .c i').forEach((e,i)=>{if(R.produce_monthly[i][1]<0.1){e.style.height='3px';e.style.background='var(--yel)'}});
+
+const nice=s=>(s.charAt(0)+s.slice(1).toLowerCase()).replace(/ i$/,' I');
+const rows=(id,items,max,on)=>$(id).innerHTML=items.map(([k,v,lab],i)=>`<div class="row${on(i,v)?' on':''}"><span>${k}</span><div class="t"><i style="width:${v/max*85}%"></i><span>${lab}</span></div></div>`).join('');
+rows('fam',R.fam_share.slice(0,6).map(([k,v])=>[nice(k),v,pct(v)]),0.3,i=>i<5);
+const st=Object.fromEntries(R.store_types.map(s=>[s[0],s[1]]));
+rows('swing',Object.entries(R.weekend_swing_by_type).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[`Type ${k} (${st[k]})`,v,'+'+pct(v)]),0.6,i=>i===0);
+
+const dom=R.dom, pay=(dom[0]+dom[1]+dom[2]+dom[3])/4-1;
+const drv=[['Sunday',R.dow[6]-1],['Saturday',R.dow[5]-1],['December',R.month[11]-1],['Days 1 to 4 (after payday)',pay],['Promo on staples',R.promo_lift.find(l=>l[0]=='GROCERY I')[1]-1],['Days 25 to 28',(dom[24]+dom[25]+dom[26]+dom[27])/4-1],['Thursday',R.dow[3]-1]];
+const dm=0.32;
+$('drivers').innerHTML=drv.map(([k,v])=>{const w=Math.abs(v)/dm*95, l=(v>0?'+':'−')+Math.round(Math.abs(v)*100)+'%';
+ return `<div class="row${Math.abs(v)>=0.15?' on':''}"><span>${k}</span><div class="t"><div class="neg">${v<0?`<span>${l}</span><i style="width:${w}%"></i>`:''}</div><div class="pos">${v>0?`<i style="width:${w}%"></i><span>${l}</span>`:''}</div></div></div>`}).join('');
+
+const L=R.promo_lift.filter(l=>!/^(HARDWARE|LIQUOR|PRODUCE)/.test(l[0]));
+const mx=Math.max(...L.map(l=>l[2]));
+$('lift').innerHTML=L.map(([f,e,r])=>`<div class="row"><span>${nice(f).replace(' and office supplies',' &amp; office')}</span><div class="t"><div><i style="width:${r/mx*78}%"></i><span>${r.toFixed(1)}×</span></div><div class="est"><i style="width:${e/mx*78}%"></i><span>${e.toFixed(1)}×</span></div></div></div>`).join('');
+
+$('acc').innerHTML=[['LightGBM forecast',F.wape_lgb,1],['Same weekday last week',F.wape_naive,0],['28-day average (current rule)',F.wape_flat,0]].map(([k,v,b])=>`<tr><td>${b?'<b>'+k+'</b>':k}</td><td class="n">${b?'<b>'+pct1(v)+'</b>':pct1(v)}</td></tr>`).join('');
+function pct1(v){return (v*100).toFixed(1)+'%'}
+$('famfc').innerHTML=F.fam_change.map(([k,v])=>`<tr><td>${nice(k)}</td><td class="n">${pct1(F.wape_top5[k])}</td><td class="n">${v>0?'+':'−'}${Math.abs(v*100).toFixed(0)}%</td></tr>`).join('');
+
+const svg=$('fc');
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight,m={l:40,r:12,t:12,b:26};
+ const all=[...F.history.map(d=>d[0]),...F.future.map(d=>d[0])];
+ const t=d=>new Date(d+'T12:00:00').getTime();
+ const t0=t(all[0]),t1=t(all[all.length-1]);
+ const x=d=>m.l+(t(d)-t0)/(t1-t0)*(W-m.l-m.r);
+ const vals=[...F.history.map(d=>d[1]),...F.future.map(d=>d[1]*1.09)];const y0=500,y1=Math.ceil(Math.max(...vals)*1.03/100)*100; const y=v=>m.t+(1-(v-y0)/(y1-y0))*(H-m.t-m.b);
+ const path=a=>a.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join('');
+ const bt=F.backtest.map(d=>[d[0],d[2]]);
+ const up=F.future.map(d=>[d[0],d[1]*1.09]),lo=F.future.map(d=>[d[0],d[1]*0.91]).reverse();
+ let g='';
+ for(let v=600;v<=y1;v+=200) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ const ticks=['2017-06-15','2017-07-01','2017-07-15','2017-08-01','2017-08-15'].filter(d=>W>500||!d.endsWith('-15')||d=='2017-08-15');
+ for(const d of ticks){const dt=new Date(d+'T12:00:00');g+=`<text x="${x(d)}" y="${H-6}" text-anchor="middle">${dt.toLocaleString('en',{month:'short'})} ${dt.getDate()}</text>`}
+ g+=`<line x1="${x('2017-08-15')}" x2="${x('2017-08-15')}" y1="${m.t}" y2="${H-m.b}" stroke="var(--soft)" stroke-dasharray="3 3"/>`;
+ g+=`<text x="${x('2017-08-15')+6}" y="${m.t+12}" style="fill:var(--ink);font-weight:700">Forecast →</text>`;
+ g+=`<path d="${path(up)}L${path(lo).slice(1)}Z" fill="var(--yel)" opacity=".45"/>`;
+ g+=`<path d="${path(F.history)}" fill="none" stroke="var(--mute)" stroke-width="2.5"/>`;
+ g+=`<path d="${path(bt)}" fill="none" stroke="var(--hi)" stroke-width="2"/>`;
+ g+=`<path d="${path(F.future)}" fill="none" stroke="var(--hi)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+ svg.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+const recs=[
+ ['1. Replenish from the weekday forecast','Set orders per store × family × day from the forecast, sizing Friday deliveries for the weekend and days 1 to 4 for the payday lift. Backtest: 38% fewer units short with the same stock.','Store ops, supply chain','Weekend short-day rate (39% → target under 25%), units short','Pilot in the 9 type A stores'],
+ ['2. Put planning effort on the core 14%','The 234 lines that make 80% of units get the daily forecast and tight safety stock; the long tail moves to simple min/max rules.','Demand planning','WAPE on core lines (target under 12%), fill rate','Weeks 2 to 8'],
+ ['3. Rebalance the promotion mix','Cut routine promos on staples (about 1.1× lift) and shift that budget to lines that respond 2× to 4×. Feed planned promos into the forecast and pre-build stock.','Category management, marketing','Incremental units per promo dollar','Next quarterly promo plan'],
+ ['4. Monitor data and the model','Alert when a family drops below 5% of its normal month, and track forecast error weekly so drift is caught early.','BI / data team','Unexplained category gaps (target 0), weekly WAPE','Weeks 1 to 4']
+];
+$('reclist').innerHTML=recs.map(([h,d,o,k,w])=>`<div class="rec"><h3>${h}</h3><p>${d}</p><dl><dt>Owner</dt><dd>${o}</dd><dt>KPI</dt><dd>${k}</dd><dt>When</dt><dd>${w}</dd></dl></div>`).join('');
+const road=[['Days 1 to 30','Data and error monitoring live. Run the forecast daily for the 234 core lines. Agree baseline KPIs.'],['Days 31 to 60','Pilot forecast-based orders in type A stores vs. matched control stores. A/B test promos on 2 staple families.'],['Days 61 to 90','Read pilot results. Roll out to type B and D stores. Reset the promo calendar from test results.']];
+$('road').innerHTML=road.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
